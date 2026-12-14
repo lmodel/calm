@@ -1,7 +1,7 @@
 package example;
 
 /* metamodel_version: 1.12.0 */
-/* version: 1.3 */
+/* version: 1.4 */
 import java.net.URI;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -10,7 +10,7 @@ import java.util.List;
 import lombok.*;
 
 /**
-  Supplementary information about elements of one or more architectures, kept apart from the architectures themselves.
+  Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves.
 **/
 @Data
 @EqualsAndHashCode(callSuper=false)

@@ -6,8 +6,6 @@ probes:
   - {pointer: "core.json#/defs/node-type-definition", value: service, expect: same}
   - {pointer: "core.json#/defs/node-type-definition", value: message-queue, expect: same}
   - {pointer: "core.json#/defs/node-type-definition", value: 5, expect: same}
-  - {pointer: "core.json#/defs/protocol", value: mTLS, expect: same}
-  - {pointer: "core.json#/defs/protocol", value: https, expect: same}
   - {pointer: "core.json#/defs/option-type", value: [], expect: same}
   - pointer: "core.json#/defs/option-type"
     value: [{description: d, nodes: [a], relationships: [r]}]
@@ -25,19 +23,16 @@ probes:
     value: [1]
     expect: wider
     reason: As above, a list of anything is accepted.
-  - pointer: "core.json"
-    value: {additionalProperties: false}
-    expect: wider
-    reason: >-
-      CALM's core.json puts additionalProperties: false inside properties, so it
-      refuses an architecture with a key named additionalProperties, which a
-      pattern may carry. The model does not repeat the fault.
+  - {pointer: "core.json", value: {additionalProperties: false}, expect: same}
   - {pointer: "core.json#/defs/interacts-type", value: {actor: a, nodes: []}, expect: same}
   - pointer: "core.json#/defs/relationship"
     value: {unique-id: r, relationship-type: {connects: {source: {node: a}, destination: {node: b}}}}
     expect: same
   - pointer: "core.json#/defs/relationship"
     value: {unique-id: r, relationship-type: {}}
+    expect: same
+  - pointer: "core.json#/defs/relationship"
+    value: {unique-id: r, relationship-type: {connects: {source: {node: a}, destination: {node: b}}}, protocol: HTTP/3}
     expect: same
   - pointer: "control.json#/defs/controls"
     value: {security: {description: d, requirements: [{requirement-url: u, config-url: c}]}}
@@ -72,18 +67,43 @@ probes:
   - pointer: "timeline.json"
     value: {moments: [{unique-id: m, node-type: system, name: n, description: d, details: {}}]}
     expect: same
+  - pointer: "timeline.json"
+    value:
+      moments:
+        - {unique-id: a, node-type: moment, name: n, description: d, details: {}}
+        - {unique-id: b, node-type: moment, name: n, description: d, details: {}, predecessor: a}
+        - {unique-id: c, node-type: moment, name: n, description: d, details: {}, predecessor: a, decision-status: rejected}
+    expect: same
+  - pointer: "timeline.json"
+    value: {moments: [{unique-id: a, node-type: moment, name: n, description: d, details: {}, decision-status: withdrawn}]}
+    expect: same
+  - pointer: "timeline.json"
+    value:
+      moments:
+        - {unique-id: a, node-type: moment, name: n, description: d, details: {}, predecessor: b}
+        - {unique-id: b, node-type: moment, name: n, description: d, details: {}, predecessor: a}
+    expect: wider
+    reason: >-
+      Once a moment names a predecessor, CALM requires exactly one moment that
+      names none, with contains, minContains and maxContains, which LinkML cannot
+      state. Here no moment is the root.
+  - pointer: "timeline.json"
+    value:
+      moments:
+        - {unique-id: a, node-type: moment, name: n, description: d, details: {}}
+        - {unique-id: b, node-type: moment, name: n, description: d, details: {}}
+        - {unique-id: c, node-type: moment, name: n, description: d, details: {}, predecessor: a}
+    expect: wider
+    reason: As above; here two moments are roots.
   - {pointer: "units.json#/defs/time-unit", value: {unit: seconds, value: 30}, expect: same}
   - {pointer: "units.json#/defs/time-unit", value: {unit: seconds, value: -1}, expect: same}
   - {pointer: "units.json#/defs/time-unit", value: {unit: second, value: 1}, expect: same}
   - {pointer: "units.json#/defs/rate-unit", value: {rate: 5, per: millisecond, burst: 2}, expect: same}
   - {pointer: "units.json#/defs/cron-expression", value: "0 0 1 1 0", expect: same}
   - {pointer: "units.json#/defs/cron-expression", value: "0 0 * * 0", expect: same}
-  - pointer: "units.json"
-    value: {x: 1}
-    expect: wider
-    reason: >-
-      CALM's units.json closes its root, which defines nothing and is never
-      validated against; the model gives no root there.
+  - {pointer: "units.json#/defs/cron-expression", value: "*/15 9-17 * jan mon", expect: same}
+  - {pointer: "units.json#/defs/cron-expression", value: "0 0 * * 8", expect: same}
+  - {pointer: "units.json", value: {x: 1}, expect: same}
   - pointer: "decorators.json#/defs/decorator"
     value: {unique-id: d, type: t, target: [a.json], applies-to: [n], data: {k: v}, target-type: [architecture, architecture]}
     expect: same
@@ -94,6 +114,43 @@ probes:
   - pointer: "decorators.json#/defs/decorator"
     value: {unique-id: d, type: t, target: [a.json], applies-to: [n], data: {k: v}, note: x}
     expect: same
+  - pointer: "decorators.json#/defs/decorator"
+    value: {unique-id: d, type: t, target: [a.json], data: {k: v}}
+    expect: same
+  - pointer: "decorators.json#/defs/decorator"
+    value: {unique-id: d, type: t, target: [a.json], applies-to: [], data: {k: v}}
+    expect: same
+  - pointer: "decorators.json#/defs/decorator"
+    value: {unique-id: d, type: t, target-type: [flow], target: [f.json], applies-to: [f, r], data: {k: v}}
+    expect: same
   - {pointer: "evidence.json", value: {evidence: {unique-id: e, evidence-paths: [], control-config-url: u}}, expect: same}
   - {pointer: "evidence.json", value: {evidence: {unique-id: e}}, expect: same}
+  - pointer: "flow.json"
+    value:
+      unique-id: f
+      name: n
+      description: d
+      transitions: [{relationship-unique-id: r, sequence-number: 1, description: d}]
+      architecture-url: a.json
+      $schema: s
+      $id: i
+    expect: same
+  - {pointer: "flow.json", value: {}, expect: same}
+  - pointer: "flow.json"
+    value:
+      unique-id: f
+      name: n
+      description: d
+      transitions: [{relationship-unique-id: r, sequence-number: 1, description: d}]
+      owner: x
+    expect: same
+  - pointer: "flow.json"
+    value:
+      unique-id: f
+      name: n
+      description: d
+      transitions: [{relationship-unique-id: r, sequence-number: 1, description: d}]
+      architecture-url: ""
+    expect: wider
+    reason: CALM gives architecture-url a minLength of 1, which LinkML cannot state.
   - {pointer: "control-requirement.json", value: {control-id: c, name: n}, expect: same}

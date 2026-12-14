@@ -1,7 +1,7 @@
-"""Holds FINOS's tree, the pinned copy of CALM 1.3 and the schema headers to the pins.
+"""Holds FINOS's tree, the pinned copy of CALM 1.4 and the schema headers to the pins.
 
 FINOS's architecture-as-code tree sits beside .linkml/, unchanged, and upstream/ holds
-calm-schema's v1.3 files. These tests show that both match their pins byte for byte,
+calm-schema's v1.4 files. These tests show that both match their pins byte for byte,
 and that the schema, the build and the watch name one edition.
 """
 

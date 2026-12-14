@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://calm.finos.org/release/1.3/meta/timeline.json",
+  "$id": "https://calm.finos.org/release/1.4/meta/timeline.json",
   "title": "Common Architecture Language Model (CALM) Timelines Vocab",
-  "description": "A timeline of an architecture: the moments at which it changed, each a node that points to the architecture of that moment.",
+  "description": "A timeline of an architecture: the moments at which it changed, each a node that points to the architecture of that moment, and the alternative futures that may branch from a moment.",
   "type": "object",
   "properties": {
     "current-moment": {
@@ -27,7 +27,7 @@
   "additionalProperties": true,
   "defs": {
     "node-moment": {
-      "description": "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment.",
+      "description": "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows.",
       "type": "object",
       "properties": {
         "valid-from": {
@@ -41,6 +41,23 @@
           "items": {
             "type": "string"
           }
+        },
+        "predecessor": {
+          "description": "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline.",
+          "type": "string"
+        },
+        "decision-status": {
+          "description": "The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives.",
+          "type": "string",
+          "enum": [
+            "proposed",
+            "chosen",
+            "rejected"
+          ]
+        },
+        "decision-reason": {
+          "description": "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs.",
+          "type": "string"
         },
         "unique-id": {
           "description": "The node's identifier, unique within the architecture.",

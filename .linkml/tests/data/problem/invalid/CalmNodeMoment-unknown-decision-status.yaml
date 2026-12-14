@@ -1,0 +1,9 @@
+# A moment's decision-status is proposed, chosen or rejected.
+unique-id: re-platform
+node-type: moment
+name: Re-platform
+description: The order service on another platform.
+predecessor: go-live
+decision-status: withdrawn
+details:
+  detailed-architecture: https://example.org/re-platform.json

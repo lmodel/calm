@@ -6,27 +6,25 @@
 #   model-gap: LinkML cannot state CALM's rule, and parity/probes.yaml shows the cost;
 #   upstream-fault: CALM's file is wrong here.
 differences:
-  core.json:
-    kind: upstream-fault
-    reason: >-
-      CALM nests additionalProperties: false inside properties, where it declares
-      a property of that name that no document may carry.
   core.json#/defs/metadata:
     kind: model-gap
     reason: CALM's oneOf of a list of objects and an object; the model takes any value.
   decorators.json#/defs/decorator:
     kind: model-gap
     reason: CALM's minProperties on data, which LinkML cannot state.
+  flow.json#/defs/flow-document:
+    kind: model-gap
+    reason: CALM's minLength on architecture-url, which LinkML cannot state.
   timeline.json:
-    kind: equivalent-form
+    kind: model-gap
     reason: >-
-      CALM checks each moment against node and node-moment together; the model's
-      node-moment inherits node, so the moments refer to it alone.
+      CALM's if and then on the moments, which count those that name no
+      predecessor with contains, minContains and maxContains; LinkML cannot state
+      them. CALM also checks each moment against node and node-moment together,
+      where the model's node-moment inherits node, so the moments refer to it
+      alone.
   timeline.json#/defs/node-moment:
     kind: equivalent-form
     reason: >-
       CALM's definition holds only what a moment adds to a node; the model's holds
       the whole node, so it is stricter only where CALM never uses it alone.
-  units.json:
-    kind: upstream-fault
-    reason: CALM closes a root that defines nothing.

@@ -1,0 +1,9 @@
+# A moment names its predecessor by unique-id, a string.
+unique-id: go-live
+node-type: moment
+name: Go-live
+description: The first release.
+predecessor:
+  unique-id: pilot
+details:
+  detailed-architecture: https://example.org/live.json

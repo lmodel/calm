@@ -282,17 +282,29 @@
             "title": "CalmDecision",
             "type": "object"
         },
+        "CalmDecisionStatus": {
+            "description": "Where the decision on one of a timeline's possible futures stands.",
+            "enum": [
+                "proposed",
+                "chosen",
+                "rejected"
+            ],
+            "title": "CalmDecisionStatus",
+            "type": "string"
+        },
         "CalmDecorator": {
             "additionalProperties": false,
-            "description": "Supplementary information about elements of one or more architectures, kept apart from the architectures themselves.",
+            "description": "Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves.",
             "properties": {
                 "applies_to": {
-                    "description": "Array of unique-ids referencing nodes, relationships, flows, or other architecture elements",
+                    "description": "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names",
                     "items": {
                         "type": "string"
                     },
-                    "minItems": 1,
-                    "type": "array"
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "data": {
                     "$ref": "#/$defs/CalmDecoratorData",
@@ -310,7 +322,7 @@
                     "type": "string"
                 },
                 "target_architectures": {
-                    "description": "Array of file paths or URLs referencing the CALM architectures this decorator targets",
+                    "description": "Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets",
                     "items": {
                         "type": "string"
                     },
@@ -318,7 +330,7 @@
                     "type": "array"
                 },
                 "target_type": {
-                    "description": "Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements.",
+                    "description": "Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url.",
                     "items": {
                         "$ref": "#/$defs/CalmDecoratorTargetType"
                     },
@@ -337,7 +349,6 @@
                 "unique_id",
                 "decorator_type",
                 "target_architectures",
-                "applies_to",
                 "data"
             ],
             "title": "CalmDecorator",
@@ -352,7 +363,8 @@
         "CalmDecoratorTargetType": {
             "description": "The kinds of CALM document a decorator can target.",
             "enum": [
-                "architecture"
+                "architecture",
+                "flow"
             ],
             "title": "CalmDecoratorTargetType",
             "type": "string"
@@ -485,6 +497,90 @@
                 "transitions"
             ],
             "title": "CalmFlow",
+            "type": "object"
+        },
+        "CalmFlowDocument": {
+            "additionalProperties": false,
+            "description": "A flow in a document of its own, apart from its architecture",
+            "properties": {
+                "architecture_url": {
+                    "description": "URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "controls": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CalmControls"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The controls that apply to this flow."
+                },
+                "description": {
+                    "description": "Detailed description of the flow's purpose",
+                    "type": "string"
+                },
+                "flow_document_id": {
+                    "description": "URI that identifies this flow document",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "flow_document_schema": {
+                    "description": "URI of the schema that this flow document conforms to",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "metadata": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CalmMetadata"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Free-form metadata about this flow."
+                },
+                "name": {
+                    "description": "Descriptive name for the business flow",
+                    "type": "string"
+                },
+                "requirement_url": {
+                    "description": "Link to a detailed requirement document",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "transitions": {
+                    "description": "The steps of the flow, each across one relationship.",
+                    "items": {
+                        "$ref": "#/$defs/CalmTransition"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "unique_id": {
+                    "description": "Unique identifier for the flow",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "unique_id",
+                "name",
+                "description",
+                "transitions"
+            ],
+            "title": "CalmFlowDocument",
             "type": "object"
         },
         "CalmInteractsType": {
@@ -732,7 +828,7 @@
                     }
                 }
             ],
-            "description": "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment.",
+            "description": "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows.",
             "properties": {
                 "adrs": {
                     "description": "External links to ADRs (Architecture Decision Records) or similar documents that provide context or decisions related to why the architecture changed.",
@@ -754,6 +850,24 @@
                         }
                     ],
                     "description": "The controls that apply to this node."
+                },
+                "decision_reason": {
+                    "description": "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "decision_status": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CalmDecisionStatus"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives."
                 },
                 "description": {
                     "description": "What the node is and does.",
@@ -813,6 +927,13 @@
                     ],
                     "description": "What kind of node this is, one of CALM's built-in types or any other name."
                 },
+                "predecessor": {
+                    "description": "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "unique_id": {
                     "description": "The node's identifier, unique within the architecture.",
                     "type": "string"
@@ -849,25 +970,6 @@
                 "data-asset"
             ],
             "title": "CalmNodeTypeDefinition",
-            "type": "string"
-        },
-        "CalmProtocol": {
-            "description": "The protocol a relationship uses.",
-            "enum": [
-                "HTTP",
-                "HTTPS",
-                "FTP",
-                "SFTP",
-                "JDBC",
-                "WebSocket",
-                "SocketIO",
-                "LDAP",
-                "AMQP",
-                "TLS",
-                "mTLS",
-                "TCP"
-            ],
-            "title": "CalmProtocol",
             "type": "string"
         },
         "CalmRateInterval": {
@@ -955,17 +1057,6 @@
                         }
                     ],
                     "description": "Free-form metadata about this relationship."
-                },
-                "protocol": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/CalmProtocol"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "The protocol a connection uses."
                 },
                 "relationship_type": {
                     "$ref": "#/$defs/CalmRelationshipType",
@@ -1300,5 +1391,5 @@
     },
     "title": "calm",
     "type": "object",
-    "version": "1.3"
+    "version": "1.4"
 }

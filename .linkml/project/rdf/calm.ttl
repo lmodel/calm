@@ -8,7 +8,6 @@
 @prefix linkml: <https://w3id.org/linkml/> .
 @prefix pav: <http://purl.org/pav/> .
 @prefix schema1: <http://schema.org/> .
-<https://w3id.org/lmodel/calm/AMQP> linkml:description "Advanced Message Queuing Protocol." .
 <https://w3id.org/lmodel/calm/CalmArchitecture> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm"^^xsd:anyURI ;
@@ -17,8 +16,8 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmArchitecture"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmArchitecture"^^xsd:anyURI ;
 	linkml:description "A CALM architecture document: the nodes of a system, the relationships between them, its business flows, and the controls that apply to it." ;
-	linkml:extra_slots _:c14n38 ;
-	linkml:slot_usage _:c14n11 ;
+	linkml:extra_slots _:c14n40 ;
+	linkml:slot_usage _:c14n13 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmArchitecture__adrs> , <https://w3id.org/lmodel/calm/calmArchitecture__controls> , <https://w3id.org/lmodel/calm/calmArchitecture__flows> , <https://w3id.org/lmodel/calm/calmArchitecture__metadata> , <https://w3id.org/lmodel/calm/calmArchitecture__nodes> , <https://w3id.org/lmodel/calm/calmArchitecture__relationships> ;
 	linkml:tree_root true .
 <https://w3id.org/lmodel/calm/CalmComposedOfType> a linkml:ClassDefinition ;
@@ -28,8 +27,8 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmComposedOfType"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmComposedOfType"^^xsd:anyURI ;
 	linkml:description "A relationship in which nodes make up a container node." ;
-	linkml:extra_slots _:c14n52 ;
-	linkml:slot_usage _:c14n55 ;
+	linkml:extra_slots _:c14n55 ;
+	linkml:slot_usage _:c14n58 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmComposedOfType__container> , <https://w3id.org/lmodel/calm/calmComposedOfType__nodes> .
 <https://w3id.org/lmodel/calm/CalmConnectsType> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json#/defs/connects-type"^^xsd:anyURI ;
@@ -39,7 +38,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmConnectsType"^^xsd:anyURI ;
 	linkml:description "A relationship in which one node connects to another through their interfaces." ;
 	linkml:extra_slots _:c14n77 ;
-	linkml:slot_usage _:c14n16 ;
+	linkml:slot_usage _:c14n19 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmConnectsType__destination_end> , <https://w3id.org/lmodel/calm/calmConnectsType__source_end> .
 <https://w3id.org/lmodel/calm/CalmControl> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_control"^^xsd:anyURI ;
@@ -47,7 +46,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmControl"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmControl"^^xsd:anyURI ;
 	linkml:description "One control in a controls map, with the requirements that define it." ;
-	linkml:extra_slots _:c14n5 ;
+	linkml:extra_slots _:c14n7 ;
 	linkml:slot_usage _:c14n1 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmControl__description> , <https://w3id.org/lmodel/calm/calmControl__requirements> .
 <https://w3id.org/lmodel/calm/CalmControlConfig> a linkml:ClassDefinition ;
@@ -55,8 +54,8 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmControlConfig"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmControlConfig"^^xsd:anyURI ;
 	linkml:description "A configuration object, free in shape, that meets a control requirement." ;
-	linkml:extra_slots _:c14n57 ;
-	linkml:slot_usage _:c14n25 .
+	linkml:extra_slots _:c14n60 ;
+	linkml:slot_usage _:c14n27 .
 <https://w3id.org/lmodel/calm/CalmControlDetail> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:control.json#/defs/control-detail"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_control"^^xsd:anyURI ;
@@ -64,9 +63,9 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmControlDetail"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmControlDetail"^^xsd:anyURI ;
 	linkml:description "A control requirement this control applies, with its configuration given by address or inline, but not both." ;
-	linkml:exactly_one_of _:c14n17 , _:c14n82 ;
-	linkml:extra_slots _:c14n59 ;
-	linkml:slot_usage _:c14n56 ;
+	linkml:exactly_one_of _:c14n20 , _:c14n82 ;
+	linkml:extra_slots _:c14n62 ;
+	linkml:slot_usage _:c14n59 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmControlDetail__config> , <https://w3id.org/lmodel/calm/calmControlDetail__config_url> , <https://w3id.org/lmodel/calm/calmControlDetail__requirement_url> .
 <https://w3id.org/lmodel/calm/CalmControlRequirement> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:control-requirement.json"^^xsd:anyURI ;
@@ -75,9 +74,9 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmControlRequirement"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmControlRequirement"^^xsd:anyURI ;
 	linkml:description "A control requirement: what a control must achieve, which a control detail's requirement-url points to." ;
-	linkml:examples _:c14n4 ;
-	linkml:extra_slots _:c14n32 ;
-	linkml:slot_usage _:c14n42 ;
+	linkml:examples _:c14n6 ;
+	linkml:extra_slots _:c14n34 ;
+	linkml:slot_usage _:c14n45 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmControlRequirement__control_id> , <https://w3id.org/lmodel/calm/calmControlRequirement__description> , <https://w3id.org/lmodel/calm/calmControlRequirement__name> .
 <https://w3id.org/lmodel/calm/CalmControls> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:control.json#/defs/controls"^^xsd:anyURI ;
@@ -86,18 +85,17 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmControls"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmControls"^^xsd:anyURI ;
 	linkml:description "The controls that apply to an architecture element, each under a key of letters, digits and hyphens." ;
-	linkml:extra_slots _:c14n51 ;
+	linkml:extra_slots _:c14n54 ;
 	linkml:slot_usage _:c14n72 .
 <https://w3id.org/lmodel/calm/CalmCronExpression> dcterms:title "Cron Expression" ;
 	a linkml:TypeDefinition ;
 	skos:exactMatch "calm_meta:units.json#/defs/cron-expression"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_units"^^xsd:anyURI ;
-	skos:note "CALM's pattern accepts only numbers, so it refuses all three of CALM's own examples, each of which holds an asterisk. The build copies the examples as CALM gives them, and tests/test_parity.py records the fault." ;
 	linkml:base "str" ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmCronExpression"^^xsd:anyURI ;
-	linkml:description "A valid Unix-style cron expression." ;
-	linkml:examples _:c14n3 , _:c14n64 , _:c14n83 ;
-	linkml:pattern "^([0-5]?\\d)\\s([01]?\\d|2[0-3])\\s(3[01]|[12]\\d|0?[1-9])\\s(1[0-2]|0?[1-9])\\s([0-6])$" ;
+	linkml:description "A Unix-style cron expression with the five time and date fields of GNU crontab: https://www.gnu.org/software/mcron/manual/html_node/Crontab-file.html" ;
+	linkml:examples _:c14n5 , _:c14n65 , _:c14n83 ;
+	linkml:pattern "^((\\*(/0*[1-9]\\d*)?|([0-5]?\\d)(-([0-5]?\\d)(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([0-5]?\\d)(-([0-5]?\\d)(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|([01]?\\d|2[0-3])(-([01]?\\d|2[0-3])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([01]?\\d|2[0-3])(-([01]?\\d|2[0-3])(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|([012]?\\d|3[01])(-([012]?\\d|3[01])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([012]?\\d|3[01])(-([012]?\\d|3[01])(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|(0?\\d|1[0-2])(-(0?\\d|1[0-2])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|(0?\\d|1[0-2])(-(0?\\d|1[0-2])(/0*[1-9]\\d*)?)?))*|[Jj][Aa][Nn]|[Ff][Ee][Bb]|[Mm][Aa][Rr]|[Aa][Pp][Rr]|[Mm][Aa][Yy]|[Jj][Uu][Nn]|[Jj][Uu][Ll]|[Aa][Uu][Gg]|[Ss][Ee][Pp]|[Oo][Cc][Tt]|[Nn][Oo][Vv]|[Dd][Ee][Cc])\\s+((\\*(/0*[1-9]\\d*)?|([0-7])(-([0-7])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([0-7])(-([0-7])(/0*[1-9]\\d*)?)?))*|[Ss][Uu][Nn]|[Mm][Oo][Nn]|[Tt][Uu][Ee]|[Ww][Ee][Dd]|[Tt][Hh][Uu]|[Ff][Rr][Ii]|[Ss][Aa][Tt])$" ;
 	linkml:typeof <https://w3id.org/lmodel/calm/string> ;
 	linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/CalmDecision> a linkml:ClassDefinition ;
@@ -107,17 +105,21 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmDecision"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDecision"^^xsd:anyURI ;
 	linkml:description "One option of a choice, naming the nodes, relationships and controls it would add." ;
-	linkml:extra_slots _:c14n8 ;
-	linkml:slot_usage _:c14n31 ;
+	linkml:extra_slots _:c14n10 ;
+	linkml:slot_usage _:c14n33 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmDecision__controls> , <https://w3id.org/lmodel/calm/calmDecision__description> , <https://w3id.org/lmodel/calm/calmDecision__nodes> , <https://w3id.org/lmodel/calm/calmDecision__relationships> .
+<https://w3id.org/lmodel/calm/CalmDecisionStatus> skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
+	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDecisionStatus"^^xsd:anyURI ;
+	linkml:description "Where the decision on one of a timeline's possible futures stands." ;
+	linkml:permissible_values <https://w3id.org/lmodel/calm/chosen> , <https://w3id.org/lmodel/calm/proposed> , <https://w3id.org/lmodel/calm/rejected> .
 <https://w3id.org/lmodel/calm/CalmDecorator> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:decorators.json#/defs/decorator"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
 	linkml:attributes <https://w3id.org/lmodel/calm/applies_to> , <https://w3id.org/lmodel/calm/data> , <https://w3id.org/lmodel/calm/decorator_schema> , <https://w3id.org/lmodel/calm/decorator_type> , <https://w3id.org/lmodel/calm/target_architectures> , <https://w3id.org/lmodel/calm/target_type> , <https://w3id.org/lmodel/calm/unique_id> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmDecorator"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDecorator"^^xsd:anyURI ;
-	linkml:description "Supplementary information about elements of one or more architectures, kept apart from the architectures themselves." ;
-	linkml:slot_usage _:c14n24 ;
+	linkml:description "Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves." ;
+	linkml:slot_usage _:c14n26 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmDecorator__applies_to> , <https://w3id.org/lmodel/calm/calmDecorator__data> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_schema> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_type> , <https://w3id.org/lmodel/calm/calmDecorator__target_architectures> , <https://w3id.org/lmodel/calm/calmDecorator__target_type> , <https://w3id.org/lmodel/calm/calmDecorator__unique_id> .
 <https://w3id.org/lmodel/calm/CalmDecoratorData> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
@@ -125,12 +127,12 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmDecoratorData"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDecoratorData"^^xsd:anyURI ;
 	linkml:description "The decorator's data, an object free in shape." ;
-	linkml:extra_slots _:c14n58 ;
-	linkml:slot_usage _:c14n53 .
+	linkml:extra_slots _:c14n61 ;
+	linkml:slot_usage _:c14n56 .
 <https://w3id.org/lmodel/calm/CalmDecoratorTargetType> skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDecoratorTargetType"^^xsd:anyURI ;
 	linkml:description "The kinds of CALM document a decorator can target." ;
-	linkml:permissible_values <https://w3id.org/lmodel/calm/architecture> .
+	linkml:permissible_values <https://w3id.org/lmodel/calm/architecture> , <https://w3id.org/lmodel/calm/flow> .
 <https://w3id.org/lmodel/calm/CalmDeployedInType> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json#/defs/deployed-in-type"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
@@ -138,8 +140,8 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmDeployedInType"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmDeployedInType"^^xsd:anyURI ;
 	linkml:description "A relationship in which nodes are deployed in a container node." ;
-	linkml:extra_slots _:c14n45 ;
-	linkml:slot_usage _:c14n6 ;
+	linkml:extra_slots _:c14n48 ;
+	linkml:slot_usage _:c14n8 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmDeployedInType__container> , <https://w3id.org/lmodel/calm/calmDeployedInType__nodes> .
 <https://w3id.org/lmodel/calm/CalmEvidence> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_evidence"^^xsd:anyURI ;
@@ -148,7 +150,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmEvidence"^^xsd:anyURI ;
 	linkml:description "Evidence that a control's configuration is met, by the paths where it is kept." ;
 	linkml:extra_slots _:c14n0 ;
-	linkml:slot_usage _:c14n65 ;
+	linkml:slot_usage _:c14n66 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmEvidence__control_config_url> , <https://w3id.org/lmodel/calm/calmEvidence__evidence_paths> , <https://w3id.org/lmodel/calm/calmEvidence__unique_id> .
 <https://w3id.org/lmodel/calm/CalmEvidenceDocument> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:evidence.json"^^xsd:anyURI ;
@@ -156,9 +158,10 @@
 	linkml:attributes <https://w3id.org/lmodel/calm/evidence> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmEvidenceDocument"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmEvidenceDocument"^^xsd:anyURI ;
+	linkml:deprecated "CALM deprecates evidence documents and plans to remove them in 2.0. A decorator that follows CALM's control evaluation standard records the result of a control check instead." ;
 	linkml:description "An evidence document, which holds one piece of evidence for a control." ;
-	linkml:extra_slots _:c14n29 ;
-	linkml:slot_usage _:c14n41 ;
+	linkml:extra_slots _:c14n31 ;
+	linkml:slot_usage _:c14n44 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmEvidenceDocument__evidence> .
 <https://w3id.org/lmodel/calm/CalmFlow> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:flow.json#/defs/flow"^^xsd:anyURI ;
@@ -167,8 +170,18 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmFlow"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmFlow"^^xsd:anyURI ;
 	linkml:description "A business flow, as an ordered list of transitions across the architecture's relationships." ;
-	linkml:slot_usage _:c14n34 ;
+	linkml:slot_usage _:c14n36 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmFlow__controls> , <https://w3id.org/lmodel/calm/calmFlow__description> , <https://w3id.org/lmodel/calm/calmFlow__metadata> , <https://w3id.org/lmodel/calm/calmFlow__name> , <https://w3id.org/lmodel/calm/calmFlow__requirement_url> , <https://w3id.org/lmodel/calm/calmFlow__transitions> , <https://w3id.org/lmodel/calm/calmFlow__unique_id> .
+<https://w3id.org/lmodel/calm/CalmFlowDocument> a linkml:ClassDefinition ;
+	skos:exactMatch "calm_meta:flow.json#/defs/flow-document"^^xsd:anyURI ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
+	linkml:attributes <https://w3id.org/lmodel/calm/architecture_url> , <https://w3id.org/lmodel/calm/flow_document_id> , <https://w3id.org/lmodel/calm/flow_document_schema> ;
+	linkml:class_uri "https://w3id.org/lmodel/calm/CalmFlowDocument"^^xsd:anyURI ;
+	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmFlowDocument"^^xsd:anyURI ;
+	linkml:description "A flow in a document of its own, apart from its architecture" ;
+	linkml:is_a <https://w3id.org/lmodel/calm/CalmFlow> ;
+	linkml:slot_usage _:c14n43 ;
+	linkml:slots <https://w3id.org/lmodel/calm/calmFlowDocument__architecture_url> , <https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_id> , <https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_schema> , <https://w3id.org/lmodel/calm/calmFlow__controls> , <https://w3id.org/lmodel/calm/calmFlow__description> , <https://w3id.org/lmodel/calm/calmFlow__metadata> , <https://w3id.org/lmodel/calm/calmFlow__name> , <https://w3id.org/lmodel/calm/calmFlow__requirement_url> , <https://w3id.org/lmodel/calm/calmFlow__transitions> , <https://w3id.org/lmodel/calm/calmFlow__unique_id> .
 <https://w3id.org/lmodel/calm/CalmInteractsType> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json#/defs/interacts-type"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
@@ -176,15 +189,15 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmInteractsType"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmInteractsType"^^xsd:anyURI ;
 	linkml:description "A relationship in which an actor interacts with nodes." ;
-	linkml:extra_slots _:c14n67 ;
-	linkml:slot_usage _:c14n39 ;
+	linkml:extra_slots _:c14n68 ;
+	linkml:slot_usage _:c14n41 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmInteractsType__actor> , <https://w3id.org/lmodel/calm/calmInteractsType__nodes> .
 <https://w3id.org/lmodel/calm/CalmInterfaceConfig> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_interface"^^xsd:anyURI ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmInterfaceConfig"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmInterfaceConfig"^^xsd:anyURI ;
 	linkml:description "A configuration object, free in shape, that an interface definition's schema checks." ;
-	linkml:extra_slots _:c14n37 ;
+	linkml:extra_slots _:c14n39 ;
 	linkml:slot_usage _:c14n75 .
 <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:interface.json#/defs/interface-definition"^^xsd:anyURI ;
@@ -193,7 +206,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmInterfaceDefinition"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmInterfaceDefinition"^^xsd:anyURI ;
 	linkml:description "A modular interface definition referencing an external schema" ;
-	linkml:slot_usage _:c14n89 ;
+	linkml:slot_usage _:c14n90 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmInterfaceDefinition__config> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__definition_url> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__unique_id> .
 <https://w3id.org/lmodel/calm/CalmInterfaceType> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:interface.json#/defs/interface-type"^^xsd:anyURI ;
@@ -202,7 +215,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmInterfaceType"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmInterfaceType"^^xsd:anyURI ;
 	linkml:description "An interface given by its own keys, such as a host and port, rather than by an external schema." ;
-	linkml:extra_slots _:c14n85 ;
+	linkml:extra_slots _:c14n86 ;
 	linkml:slot_usage _:c14n79 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmInterfaceType__unique_id> .
 <https://w3id.org/lmodel/calm/CalmMetadata> a linkml:ClassDefinition ;
@@ -212,7 +225,7 @@
 	linkml:class_uri "https://w3id.org/linkml/Any"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmMetadata"^^xsd:anyURI ;
 	linkml:description "Free-form metadata, as an object or a list of objects." ;
-	linkml:slot_usage _:c14n22 .
+	linkml:slot_usage _:c14n25 .
 <https://w3id.org/lmodel/calm/CalmNode> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json#/defs/node"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
@@ -238,32 +251,27 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmNodeInterface"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmNodeInterface"^^xsd:anyURI ;
 	linkml:description "One end of a connection, naming a node and, optionally, which of its interfaces." ;
-	linkml:extra_slots _:c14n47 ;
-	linkml:slot_usage _:c14n18 ;
+	linkml:extra_slots _:c14n50 ;
+	linkml:slot_usage _:c14n21 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmNodeInterface__interfaces> , <https://w3id.org/lmodel/calm/calmNodeInterface__node> .
 <https://w3id.org/lmodel/calm/CalmNodeMoment> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:timeline.json#/defs/node-moment"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
 	skos:note "The three conditions on inherited slots are class rules, not slot_usage, because gen-shacl refuses equals_string on a slot that also has any_of." ;
-	linkml:all_of _:c14n30 , _:c14n49 , _:c14n74 ;
-	linkml:attributes <https://w3id.org/lmodel/calm/adrs> , <https://w3id.org/lmodel/calm/valid_from> ;
+	linkml:all_of _:c14n32 , _:c14n52 , _:c14n74 ;
+	linkml:attributes <https://w3id.org/lmodel/calm/adrs> , <https://w3id.org/lmodel/calm/decision_reason> , <https://w3id.org/lmodel/calm/decision_status> , <https://w3id.org/lmodel/calm/predecessor> , <https://w3id.org/lmodel/calm/valid_from> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmNodeMoment"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmNodeMoment"^^xsd:anyURI ;
-	linkml:description "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment." ;
-	linkml:extra_slots _:c14n15 ;
+	linkml:description "A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows." ;
+	linkml:extra_slots _:c14n18 ;
 	linkml:is_a <https://w3id.org/lmodel/calm/CalmNode> ;
-	linkml:slot_usage _:c14n50 ;
-	linkml:slots <https://w3id.org/lmodel/calm/calmNodeMoment__adrs> , <https://w3id.org/lmodel/calm/calmNodeMoment__valid_from> , <https://w3id.org/lmodel/calm/calmNode__controls> , <https://w3id.org/lmodel/calm/calmNode__description> , <https://w3id.org/lmodel/calm/calmNode__details> , <https://w3id.org/lmodel/calm/calmNode__interfaces> , <https://w3id.org/lmodel/calm/calmNode__metadata> , <https://w3id.org/lmodel/calm/calmNode__name> , <https://w3id.org/lmodel/calm/calmNode__node_type> , <https://w3id.org/lmodel/calm/calmNode__unique_id> .
+	linkml:slot_usage _:c14n53 ;
+	linkml:slots <https://w3id.org/lmodel/calm/calmNodeMoment__adrs> , <https://w3id.org/lmodel/calm/calmNodeMoment__decision_reason> , <https://w3id.org/lmodel/calm/calmNodeMoment__decision_status> , <https://w3id.org/lmodel/calm/calmNodeMoment__predecessor> , <https://w3id.org/lmodel/calm/calmNodeMoment__valid_from> , <https://w3id.org/lmodel/calm/calmNode__controls> , <https://w3id.org/lmodel/calm/calmNode__description> , <https://w3id.org/lmodel/calm/calmNode__details> , <https://w3id.org/lmodel/calm/calmNode__interfaces> , <https://w3id.org/lmodel/calm/calmNode__metadata> , <https://w3id.org/lmodel/calm/calmNode__name> , <https://w3id.org/lmodel/calm/calmNode__node_type> , <https://w3id.org/lmodel/calm/calmNode__unique_id> .
 <https://w3id.org/lmodel/calm/CalmNodeTypeDefinition> skos:exactMatch "calm_meta:core.json#/defs/node-type-definition"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmNodeTypeDefinition"^^xsd:anyURI ;
 	linkml:description "CALM's built-in node types. A node may also name a type of its own, so the build publishes this list open to any other string." ;
 	linkml:permissible_values <https://w3id.org/lmodel/calm/actor> , <https://w3id.org/lmodel/calm/data-asset> , <https://w3id.org/lmodel/calm/database> , <https://w3id.org/lmodel/calm/ecosystem> , <https://w3id.org/lmodel/calm/ldap> , <https://w3id.org/lmodel/calm/network> , <https://w3id.org/lmodel/calm/service> , <https://w3id.org/lmodel/calm/system> , <https://w3id.org/lmodel/calm/webclient> .
-<https://w3id.org/lmodel/calm/CalmProtocol> skos:exactMatch "calm_meta:core.json#/defs/protocol"^^xsd:anyURI ;
-	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
-	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmProtocol"^^xsd:anyURI ;
-	linkml:description "The protocol a relationship uses." ;
-	linkml:permissible_values <https://w3id.org/lmodel/calm/AMQP> , <https://w3id.org/lmodel/calm/FTP> , <https://w3id.org/lmodel/calm/HTTP> , <https://w3id.org/lmodel/calm/HTTPS> , <https://w3id.org/lmodel/calm/JDBC> , <https://w3id.org/lmodel/calm/LDAP> , <https://w3id.org/lmodel/calm/SFTP> , <https://w3id.org/lmodel/calm/SocketIO> , <https://w3id.org/lmodel/calm/TCP> , <https://w3id.org/lmodel/calm/TLS> , <https://w3id.org/lmodel/calm/WebSocket> , <https://w3id.org/lmodel/calm/mTLS> .
 <https://w3id.org/lmodel/calm/CalmRateInterval> skos:inScheme "https://w3id.org/lmodel/calm/calm_units"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmRateInterval"^^xsd:anyURI ;
 	linkml:description "The interval a rate is counted over." ;
@@ -275,28 +283,29 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmRateUnit"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmRateUnit"^^xsd:anyURI ;
 	linkml:description "A unit representing a rate (e.g., operations per second)." ;
-	linkml:examples _:c14n91 , _:c14n92 , _:c14n93 ;
-	linkml:slot_usage _:c14n44 ;
+	linkml:examples _:c14n92 , _:c14n93 , _:c14n94 ;
+	linkml:slot_usage _:c14n47 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmRateUnit__per> , <https://w3id.org/lmodel/calm/calmRateUnit__rate> .
 <https://w3id.org/lmodel/calm/CalmRelationship> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:core.json#/defs/relationship"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
-	linkml:attributes <https://w3id.org/lmodel/calm/controls> , <https://w3id.org/lmodel/calm/description> , <https://w3id.org/lmodel/calm/metadata> , <https://w3id.org/lmodel/calm/protocol> , <https://w3id.org/lmodel/calm/relationship_type> , <https://w3id.org/lmodel/calm/unique_id> ;
+	skos:note "CALM gives a relationship no protocol: a connects relationship names, at its source or destination, the interface of a node that describes the protocol. A relationship is open, so a document that still sets protocol validates, and nothing checks the value." ;
+	linkml:attributes <https://w3id.org/lmodel/calm/controls> , <https://w3id.org/lmodel/calm/description> , <https://w3id.org/lmodel/calm/metadata> , <https://w3id.org/lmodel/calm/relationship_type> , <https://w3id.org/lmodel/calm/unique_id> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmRelationship"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmRelationship"^^xsd:anyURI ;
 	linkml:description "A link between nodes, of one of CALM's kinds, or a choice between options." ;
-	linkml:extra_slots _:c14n14 ;
-	linkml:slot_usage _:c14n63 ;
-	linkml:slots <https://w3id.org/lmodel/calm/calmRelationship__controls> , <https://w3id.org/lmodel/calm/calmRelationship__description> , <https://w3id.org/lmodel/calm/calmRelationship__metadata> , <https://w3id.org/lmodel/calm/calmRelationship__protocol> , <https://w3id.org/lmodel/calm/calmRelationship__relationship_type> , <https://w3id.org/lmodel/calm/calmRelationship__unique_id> .
+	linkml:extra_slots _:c14n16 ;
+	linkml:slot_usage _:c14n64 ;
+	linkml:slots <https://w3id.org/lmodel/calm/calmRelationship__controls> , <https://w3id.org/lmodel/calm/calmRelationship__description> , <https://w3id.org/lmodel/calm/calmRelationship__metadata> , <https://w3id.org/lmodel/calm/calmRelationship__relationship_type> , <https://w3id.org/lmodel/calm/calmRelationship__unique_id> .
 <https://w3id.org/lmodel/calm/CalmRelationshipType> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
 	linkml:attributes <https://w3id.org/lmodel/calm/composed_of> , <https://w3id.org/lmodel/calm/connects> , <https://w3id.org/lmodel/calm/deployed_in> , <https://w3id.org/lmodel/calm/interacts> , <https://w3id.org/lmodel/calm/options> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmRelationshipType"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmRelationshipType"^^xsd:anyURI ;
 	linkml:description "The kind of a relationship, given by exactly one of its keys: interacts, connects, deployed-in, composed-of or options." ;
-	linkml:exactly_one_of _:c14n26 , _:c14n40 , _:c14n48 , _:c14n76 , _:c14n9 ;
-	linkml:extra_slots _:c14n68 ;
-	linkml:slot_usage _:c14n43 ;
+	linkml:exactly_one_of _:c14n11 , _:c14n28 , _:c14n42 , _:c14n51 , _:c14n76 ;
+	linkml:extra_slots _:c14n69 ;
+	linkml:slot_usage _:c14n46 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmRelationshipType__composed_of> , <https://w3id.org/lmodel/calm/calmRelationshipType__connects> , <https://w3id.org/lmodel/calm/calmRelationshipType__deployed_in> , <https://w3id.org/lmodel/calm/calmRelationshipType__interacts> , <https://w3id.org/lmodel/calm/calmRelationshipType__options> .
 <https://w3id.org/lmodel/calm/CalmTimeUnit> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:units.json#/defs/time-unit"^^xsd:anyURI ;
@@ -305,7 +314,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmTimeUnit"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmTimeUnit"^^xsd:anyURI ;
 	linkml:description "A unit of time with a value and a unit type." ;
-	linkml:examples _:c14n94 , _:c14n95 , _:c14n96 , _:c14n97 ;
+	linkml:examples _:c14n95 , _:c14n96 , _:c14n97 , _:c14n98 ;
 	linkml:slot_usage _:c14n2 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmTimeUnit__unit_of_time> , <https://w3id.org/lmodel/calm/calmTimeUnit__value> .
 <https://w3id.org/lmodel/calm/CalmTimeUnitName> skos:inScheme "https://w3id.org/lmodel/calm/calm_units"^^xsd:anyURI ;
@@ -315,12 +324,13 @@
 <https://w3id.org/lmodel/calm/CalmTimeline> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:timeline.json"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
+	skos:note "CALM also requires that once any moment names a predecessor, exactly one moment names none, the root of the tree. LinkML cannot count the members of a list that meet a condition, so that is not checked here; parity/probes.yaml shows what it lets through." ;
 	linkml:attributes <https://w3id.org/lmodel/calm/current_moment> , <https://w3id.org/lmodel/calm/metadata> , <https://w3id.org/lmodel/calm/moments> ;
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmTimeline"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmTimeline"^^xsd:anyURI ;
 	linkml:description "A timeline document, listing the moments of an architecture and naming the current one." ;
-	linkml:extra_slots _:c14n13 ;
-	linkml:slot_usage _:c14n84 ;
+	linkml:extra_slots _:c14n15 ;
+	linkml:slot_usage _:c14n85 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmTimeline__current_moment> , <https://w3id.org/lmodel/calm/calmTimeline__metadata> , <https://w3id.org/lmodel/calm/calmTimeline__moments> .
 <https://w3id.org/lmodel/calm/CalmTransition> a linkml:ClassDefinition ;
 	skos:exactMatch "calm_meta:flow.json#/defs/transition"^^xsd:anyURI ;
@@ -329,23 +339,13 @@
 	linkml:class_uri "https://w3id.org/lmodel/calm/CalmTransition"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmTransition"^^xsd:anyURI ;
 	linkml:description "One step of a flow, across one relationship of the architecture." ;
-	linkml:extra_slots _:c14n88 ;
-	linkml:slot_usage _:c14n87 ;
+	linkml:extra_slots _:c14n89 ;
+	linkml:slot_usage _:c14n88 ;
 	linkml:slots <https://w3id.org/lmodel/calm/calmTransition__description> , <https://w3id.org/lmodel/calm/calmTransition__direction> , <https://w3id.org/lmodel/calm/calmTransition__relationship_unique_id> , <https://w3id.org/lmodel/calm/calmTransition__sequence_number> .
 <https://w3id.org/lmodel/calm/CalmTransitionDirection> skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/calm/CalmTransitionDirection"^^xsd:anyURI ;
 	linkml:description "The direction of a transition along its relationship." ;
 	linkml:permissible_values <https://w3id.org/lmodel/calm/destination-to-source> , <https://w3id.org/lmodel/calm/source-to-destination> .
-<https://w3id.org/lmodel/calm/FTP> linkml:description "File Transfer Protocol." .
-<https://w3id.org/lmodel/calm/HTTP> linkml:description "Hypertext Transfer Protocol." .
-<https://w3id.org/lmodel/calm/HTTPS> linkml:description "HTTP over TLS." .
-<https://w3id.org/lmodel/calm/JDBC> linkml:description "Java Database Connectivity." .
-<https://w3id.org/lmodel/calm/LDAP> linkml:description "Lightweight Directory Access Protocol." .
-<https://w3id.org/lmodel/calm/SFTP> linkml:description "SSH File Transfer Protocol." .
-<https://w3id.org/lmodel/calm/SocketIO> linkml:description "The Socket.IO protocol." .
-<https://w3id.org/lmodel/calm/TCP> linkml:description "Transmission Control Protocol." .
-<https://w3id.org/lmodel/calm/TLS> linkml:description "Transport Layer Security." .
-<https://w3id.org/lmodel/calm/WebSocket> linkml:description "The WebSocket protocol." .
 <https://w3id.org/lmodel/calm/actor> a linkml:SlotDefinition ;
 	linkml:description "A person or system outside the architecture that acts on it." , "The unique-id of the node that acts." ;
 	linkml:required true .
@@ -354,11 +354,13 @@
 	linkml:multivalued true .
 <https://w3id.org/lmodel/calm/applies_to> a linkml:SlotDefinition ;
 	skos:prefLabel "applies-to" ;
-	linkml:description "Array of unique-ids referencing nodes, relationships, flows, or other architecture elements" ;
-	linkml:minimum_cardinality 1 ;
-	linkml:multivalued true ;
-	linkml:required true .
+	linkml:description "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names" ;
+	linkml:multivalued true .
 <https://w3id.org/lmodel/calm/architecture> linkml:description "An architecture document." .
+<https://w3id.org/lmodel/calm/architecture_url> a linkml:SlotDefinition ;
+	skos:note "CALM also refuses an empty value, which LinkML cannot state, so an empty one is accepted here." ;
+	skos:prefLabel "architecture-url" ;
+	linkml:description "URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version" .
 <https://w3id.org/lmodel/calm/boolean> a linkml:TypeDefinition ;
 	skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"boolean\"." ;
 	skos:exactMatch "schema:Boolean"^^xsd:anyURI ;
@@ -370,27 +372,27 @@
 	linkml:repr "bool" ;
 	linkml:uri "http://www.w3.org/2001/XMLSchema#boolean"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/calm> dcterms:license "Apache-2.0" ;
-	dcterms:source "https://github.com/finos/calm-schema/tree/47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d/schema"^^xsd:anyURI ;
+	dcterms:source "https://github.com/finos/calm-schema/tree/100187620ff1c874d865f75b5a0422b70ddf69a4/schema"^^xsd:anyURI ;
 	dcterms:title "FINOS CALM" ;
-	pav:version "1.3" ;
+	pav:version "1.4" ;
 	schema1:keywords "CALM" , "FINOS" , "architecture as code" , "software architecture" ;
 	a linkml:SchemaDefinition ;
 	rdfs:seeAlso "https://calm.finos.org/"^^xsd:anyURI , "https://github.com/finos/calm-schema"^^xsd:anyURI , "https://lmodel.github.io/calm"^^xsd:anyURI ;
-	skos:note "A reference to a node, relationship or moment is its unique-id, a string, as CALM gives it. No slot is an identifier: gen-python in linkml 1.12.1 names an identifier's type from its alias, and the hyphen in unique-id makes that name invalid Python." , "A slot whose name differs from CALM's key carries the key as its alias, such as unique_id for unique-id. scripts/calm_meta.py writes CALM's files with the aliases as keys, which plain gen-json-schema does only with --preserve-names." , "Six slots list CALM's key under aliases instead, so that only CALM's files carry it. Five are source_end, destination_end, target_architectures, unit_of_time and decorator_type, because LOKF defines source, target, unit and type with other meanings, and a composite's JSON-LD context gives each key one IRI. The sixth, decorator_schema, holds $schema, which gen-python would make an attribute's name." , "calm.json and calm-timeline.json declare CALM's vocabulary beside JSON Schema's own and hold no definition, so no module renders them; the build copies them from upstream/." ;
-	sh:declare _:c14n28 , _:c14n46 , _:c14n70 , _:c14n90 ;
-	linkml:annotations _:c14n23 , _:c14n54 , _:c14n60 , _:c14n62 ;
-	linkml:classes <https://w3id.org/lmodel/calm/CalmArchitecture> , <https://w3id.org/lmodel/calm/CalmComposedOfType> , <https://w3id.org/lmodel/calm/CalmConnectsType> , <https://w3id.org/lmodel/calm/CalmControl> , <https://w3id.org/lmodel/calm/CalmControlConfig> , <https://w3id.org/lmodel/calm/CalmControlDetail> , <https://w3id.org/lmodel/calm/CalmControlRequirement> , <https://w3id.org/lmodel/calm/CalmControls> , <https://w3id.org/lmodel/calm/CalmDecision> , <https://w3id.org/lmodel/calm/CalmDecorator> , <https://w3id.org/lmodel/calm/CalmDecoratorData> , <https://w3id.org/lmodel/calm/CalmDeployedInType> , <https://w3id.org/lmodel/calm/CalmEvidence> , <https://w3id.org/lmodel/calm/CalmEvidenceDocument> , <https://w3id.org/lmodel/calm/CalmFlow> , <https://w3id.org/lmodel/calm/CalmInteractsType> , <https://w3id.org/lmodel/calm/CalmInterfaceConfig> , <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> , <https://w3id.org/lmodel/calm/CalmInterfaceType> , <https://w3id.org/lmodel/calm/CalmMetadata> , <https://w3id.org/lmodel/calm/CalmNode> , <https://w3id.org/lmodel/calm/CalmNodeDetails> , <https://w3id.org/lmodel/calm/CalmNodeInterface> , <https://w3id.org/lmodel/calm/CalmNodeMoment> , <https://w3id.org/lmodel/calm/CalmRateUnit> , <https://w3id.org/lmodel/calm/CalmRelationship> , <https://w3id.org/lmodel/calm/CalmRelationshipType> , <https://w3id.org/lmodel/calm/CalmTimeUnit> , <https://w3id.org/lmodel/calm/CalmTimeline> , <https://w3id.org/lmodel/calm/CalmTransition> ;
+	skos:note "A reference to a node, relationship or moment is its unique-id, a string, as CALM gives it. No slot is an identifier: gen-python in linkml 1.12.1 names an identifier's type from its alias, and the hyphen in unique-id makes that name invalid Python." , "A slot whose name differs from CALM's key carries the key as its alias, such as unique_id for unique-id. scripts/calm_meta.py writes CALM's files with the aliases as keys, which plain gen-json-schema does only with --preserve-names." , "Eight slots list CALM's key under aliases instead, so that only CALM's files carry it. Five are source_end, destination_end, target_architectures, unit_of_time and decorator_type, because LOKF defines source, target, unit and type with other meanings, and a composite's JSON-LD context gives each key one IRI. The other three, decorator_schema, flow_document_schema and flow_document_id, hold $schema and $id, which gen-python would make attributes' names." , "calm.json and calm-timeline.json declare CALM's vocabulary beside JSON Schema's own and hold no definition, so no module renders them; the build copies them from upstream/." ;
+	sh:declare _:c14n17 , _:c14n30 , _:c14n49 , _:c14n91 ;
+	linkml:annotations _:c14n3 , _:c14n4 , _:c14n57 , _:c14n84 ;
+	linkml:classes <https://w3id.org/lmodel/calm/CalmArchitecture> , <https://w3id.org/lmodel/calm/CalmComposedOfType> , <https://w3id.org/lmodel/calm/CalmConnectsType> , <https://w3id.org/lmodel/calm/CalmControl> , <https://w3id.org/lmodel/calm/CalmControlConfig> , <https://w3id.org/lmodel/calm/CalmControlDetail> , <https://w3id.org/lmodel/calm/CalmControlRequirement> , <https://w3id.org/lmodel/calm/CalmControls> , <https://w3id.org/lmodel/calm/CalmDecision> , <https://w3id.org/lmodel/calm/CalmDecorator> , <https://w3id.org/lmodel/calm/CalmDecoratorData> , <https://w3id.org/lmodel/calm/CalmDeployedInType> , <https://w3id.org/lmodel/calm/CalmEvidence> , <https://w3id.org/lmodel/calm/CalmEvidenceDocument> , <https://w3id.org/lmodel/calm/CalmFlow> , <https://w3id.org/lmodel/calm/CalmFlowDocument> , <https://w3id.org/lmodel/calm/CalmInteractsType> , <https://w3id.org/lmodel/calm/CalmInterfaceConfig> , <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> , <https://w3id.org/lmodel/calm/CalmInterfaceType> , <https://w3id.org/lmodel/calm/CalmMetadata> , <https://w3id.org/lmodel/calm/CalmNode> , <https://w3id.org/lmodel/calm/CalmNodeDetails> , <https://w3id.org/lmodel/calm/CalmNodeInterface> , <https://w3id.org/lmodel/calm/CalmNodeMoment> , <https://w3id.org/lmodel/calm/CalmRateUnit> , <https://w3id.org/lmodel/calm/CalmRelationship> , <https://w3id.org/lmodel/calm/CalmRelationshipType> , <https://w3id.org/lmodel/calm/CalmTimeUnit> , <https://w3id.org/lmodel/calm/CalmTimeline> , <https://w3id.org/lmodel/calm/CalmTransition> ;
 	linkml:default_prefix "calm" ;
 	linkml:default_range <https://w3id.org/lmodel/calm/string> ;
-	linkml:description "A LinkML model of CALM 1.3, the Common Architecture Language Model of FINOS's Architecture as Code project. Each module renders one file of the CALM Meta Schema and keeps CALM's keys, so a CALM document validates here unchanged, and CALM's JSON Schema files can be generated from the model." ;
-	linkml:enums <https://w3id.org/lmodel/calm/CalmDecoratorTargetType> , <https://w3id.org/lmodel/calm/CalmNodeTypeDefinition> , <https://w3id.org/lmodel/calm/CalmProtocol> , <https://w3id.org/lmodel/calm/CalmRateInterval> , <https://w3id.org/lmodel/calm/CalmTimeUnitName> , <https://w3id.org/lmodel/calm/CalmTransitionDirection> ;
+	linkml:description "A LinkML model of CALM 1.4, the Common Architecture Language Model of FINOS's Architecture as Code project. Each module renders one file of the CALM Meta Schema and keeps CALM's keys, so a CALM document validates here unchanged, and CALM's JSON Schema files can be generated from the model." ;
+	linkml:enums <https://w3id.org/lmodel/calm/CalmDecisionStatus> , <https://w3id.org/lmodel/calm/CalmDecoratorTargetType> , <https://w3id.org/lmodel/calm/CalmNodeTypeDefinition> , <https://w3id.org/lmodel/calm/CalmRateInterval> , <https://w3id.org/lmodel/calm/CalmTimeUnitName> , <https://w3id.org/lmodel/calm/CalmTransitionDirection> ;
 	linkml:id "https://w3id.org/lmodel/calm"^^xsd:anyURI ;
 	linkml:imports "calm_control"^^xsd:anyURI , "calm_control_requirement"^^xsd:anyURI , "calm_core"^^xsd:anyURI , "calm_decorators"^^xsd:anyURI , "calm_evidence"^^xsd:anyURI , "calm_flow"^^xsd:anyURI , "calm_interface"^^xsd:anyURI , "calm_timeline"^^xsd:anyURI , "calm_units"^^xsd:anyURI , "linkml:types"^^xsd:anyURI ;
 	linkml:metamodel_version "1.12.0" ;
-	linkml:slots <https://w3id.org/lmodel/calm/calmArchitecture__adrs> , <https://w3id.org/lmodel/calm/calmArchitecture__controls> , <https://w3id.org/lmodel/calm/calmArchitecture__flows> , <https://w3id.org/lmodel/calm/calmArchitecture__metadata> , <https://w3id.org/lmodel/calm/calmArchitecture__nodes> , <https://w3id.org/lmodel/calm/calmArchitecture__relationships> , <https://w3id.org/lmodel/calm/calmComposedOfType__container> , <https://w3id.org/lmodel/calm/calmComposedOfType__nodes> , <https://w3id.org/lmodel/calm/calmConnectsType__destination_end> , <https://w3id.org/lmodel/calm/calmConnectsType__source_end> , <https://w3id.org/lmodel/calm/calmControlDetail__config> , <https://w3id.org/lmodel/calm/calmControlDetail__config_url> , <https://w3id.org/lmodel/calm/calmControlDetail__requirement_url> , <https://w3id.org/lmodel/calm/calmControlRequirement__control_id> , <https://w3id.org/lmodel/calm/calmControlRequirement__description> , <https://w3id.org/lmodel/calm/calmControlRequirement__name> , <https://w3id.org/lmodel/calm/calmControl__description> , <https://w3id.org/lmodel/calm/calmControl__requirements> , <https://w3id.org/lmodel/calm/calmDecision__controls> , <https://w3id.org/lmodel/calm/calmDecision__description> , <https://w3id.org/lmodel/calm/calmDecision__nodes> , <https://w3id.org/lmodel/calm/calmDecision__relationships> , <https://w3id.org/lmodel/calm/calmDecorator__applies_to> , <https://w3id.org/lmodel/calm/calmDecorator__data> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_schema> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_type> , <https://w3id.org/lmodel/calm/calmDecorator__target_architectures> , <https://w3id.org/lmodel/calm/calmDecorator__target_type> , <https://w3id.org/lmodel/calm/calmDecorator__unique_id> , <https://w3id.org/lmodel/calm/calmDeployedInType__container> , <https://w3id.org/lmodel/calm/calmDeployedInType__nodes> , <https://w3id.org/lmodel/calm/calmEvidenceDocument__evidence> , <https://w3id.org/lmodel/calm/calmEvidence__control_config_url> , <https://w3id.org/lmodel/calm/calmEvidence__evidence_paths> , <https://w3id.org/lmodel/calm/calmEvidence__unique_id> , <https://w3id.org/lmodel/calm/calmFlow__controls> , <https://w3id.org/lmodel/calm/calmFlow__description> , <https://w3id.org/lmodel/calm/calmFlow__metadata> , <https://w3id.org/lmodel/calm/calmFlow__name> , <https://w3id.org/lmodel/calm/calmFlow__requirement_url> , <https://w3id.org/lmodel/calm/calmFlow__transitions> , <https://w3id.org/lmodel/calm/calmFlow__unique_id> , <https://w3id.org/lmodel/calm/calmInteractsType__actor> , <https://w3id.org/lmodel/calm/calmInteractsType__nodes> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__config> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__definition_url> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__unique_id> , <https://w3id.org/lmodel/calm/calmInterfaceType__unique_id> , <https://w3id.org/lmodel/calm/calmNodeDetails__detailed_architecture> , <https://w3id.org/lmodel/calm/calmNodeDetails__required_pattern> , <https://w3id.org/lmodel/calm/calmNodeInterface__interfaces> , <https://w3id.org/lmodel/calm/calmNodeInterface__node> , <https://w3id.org/lmodel/calm/calmNodeMoment__adrs> , <https://w3id.org/lmodel/calm/calmNodeMoment__valid_from> , <https://w3id.org/lmodel/calm/calmNode__controls> , <https://w3id.org/lmodel/calm/calmNode__description> , <https://w3id.org/lmodel/calm/calmNode__details> , <https://w3id.org/lmodel/calm/calmNode__interfaces> , <https://w3id.org/lmodel/calm/calmNode__metadata> , <https://w3id.org/lmodel/calm/calmNode__name> , <https://w3id.org/lmodel/calm/calmNode__node_type> , <https://w3id.org/lmodel/calm/calmNode__unique_id> , <https://w3id.org/lmodel/calm/calmRateUnit__per> , <https://w3id.org/lmodel/calm/calmRateUnit__rate> , <https://w3id.org/lmodel/calm/calmRelationshipType__composed_of> , <https://w3id.org/lmodel/calm/calmRelationshipType__connects> , <https://w3id.org/lmodel/calm/calmRelationshipType__deployed_in> , <https://w3id.org/lmodel/calm/calmRelationshipType__interacts> , <https://w3id.org/lmodel/calm/calmRelationshipType__options> , <https://w3id.org/lmodel/calm/calmRelationship__controls> , <https://w3id.org/lmodel/calm/calmRelationship__description> , <https://w3id.org/lmodel/calm/calmRelationship__metadata> , <https://w3id.org/lmodel/calm/calmRelationship__protocol> , <https://w3id.org/lmodel/calm/calmRelationship__relationship_type> , <https://w3id.org/lmodel/calm/calmRelationship__unique_id> , <https://w3id.org/lmodel/calm/calmTimeUnit__unit_of_time> , <https://w3id.org/lmodel/calm/calmTimeUnit__value> , <https://w3id.org/lmodel/calm/calmTimeline__current_moment> , <https://w3id.org/lmodel/calm/calmTimeline__metadata> , <https://w3id.org/lmodel/calm/calmTimeline__moments> , <https://w3id.org/lmodel/calm/calmTransition__description> , <https://w3id.org/lmodel/calm/calmTransition__direction> , <https://w3id.org/lmodel/calm/calmTransition__relationship_unique_id> , <https://w3id.org/lmodel/calm/calmTransition__sequence_number> ;
+	linkml:slots <https://w3id.org/lmodel/calm/calmArchitecture__adrs> , <https://w3id.org/lmodel/calm/calmArchitecture__controls> , <https://w3id.org/lmodel/calm/calmArchitecture__flows> , <https://w3id.org/lmodel/calm/calmArchitecture__metadata> , <https://w3id.org/lmodel/calm/calmArchitecture__nodes> , <https://w3id.org/lmodel/calm/calmArchitecture__relationships> , <https://w3id.org/lmodel/calm/calmComposedOfType__container> , <https://w3id.org/lmodel/calm/calmComposedOfType__nodes> , <https://w3id.org/lmodel/calm/calmConnectsType__destination_end> , <https://w3id.org/lmodel/calm/calmConnectsType__source_end> , <https://w3id.org/lmodel/calm/calmControlDetail__config> , <https://w3id.org/lmodel/calm/calmControlDetail__config_url> , <https://w3id.org/lmodel/calm/calmControlDetail__requirement_url> , <https://w3id.org/lmodel/calm/calmControlRequirement__control_id> , <https://w3id.org/lmodel/calm/calmControlRequirement__description> , <https://w3id.org/lmodel/calm/calmControlRequirement__name> , <https://w3id.org/lmodel/calm/calmControl__description> , <https://w3id.org/lmodel/calm/calmControl__requirements> , <https://w3id.org/lmodel/calm/calmDecision__controls> , <https://w3id.org/lmodel/calm/calmDecision__description> , <https://w3id.org/lmodel/calm/calmDecision__nodes> , <https://w3id.org/lmodel/calm/calmDecision__relationships> , <https://w3id.org/lmodel/calm/calmDecorator__applies_to> , <https://w3id.org/lmodel/calm/calmDecorator__data> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_schema> , <https://w3id.org/lmodel/calm/calmDecorator__decorator_type> , <https://w3id.org/lmodel/calm/calmDecorator__target_architectures> , <https://w3id.org/lmodel/calm/calmDecorator__target_type> , <https://w3id.org/lmodel/calm/calmDecorator__unique_id> , <https://w3id.org/lmodel/calm/calmDeployedInType__container> , <https://w3id.org/lmodel/calm/calmDeployedInType__nodes> , <https://w3id.org/lmodel/calm/calmEvidenceDocument__evidence> , <https://w3id.org/lmodel/calm/calmEvidence__control_config_url> , <https://w3id.org/lmodel/calm/calmEvidence__evidence_paths> , <https://w3id.org/lmodel/calm/calmEvidence__unique_id> , <https://w3id.org/lmodel/calm/calmFlowDocument__architecture_url> , <https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_id> , <https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_schema> , <https://w3id.org/lmodel/calm/calmFlow__controls> , <https://w3id.org/lmodel/calm/calmFlow__description> , <https://w3id.org/lmodel/calm/calmFlow__metadata> , <https://w3id.org/lmodel/calm/calmFlow__name> , <https://w3id.org/lmodel/calm/calmFlow__requirement_url> , <https://w3id.org/lmodel/calm/calmFlow__transitions> , <https://w3id.org/lmodel/calm/calmFlow__unique_id> , <https://w3id.org/lmodel/calm/calmInteractsType__actor> , <https://w3id.org/lmodel/calm/calmInteractsType__nodes> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__config> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__definition_url> , <https://w3id.org/lmodel/calm/calmInterfaceDefinition__unique_id> , <https://w3id.org/lmodel/calm/calmInterfaceType__unique_id> , <https://w3id.org/lmodel/calm/calmNodeDetails__detailed_architecture> , <https://w3id.org/lmodel/calm/calmNodeDetails__required_pattern> , <https://w3id.org/lmodel/calm/calmNodeInterface__interfaces> , <https://w3id.org/lmodel/calm/calmNodeInterface__node> , <https://w3id.org/lmodel/calm/calmNodeMoment__adrs> , <https://w3id.org/lmodel/calm/calmNodeMoment__decision_reason> , <https://w3id.org/lmodel/calm/calmNodeMoment__decision_status> , <https://w3id.org/lmodel/calm/calmNodeMoment__predecessor> , <https://w3id.org/lmodel/calm/calmNodeMoment__valid_from> , <https://w3id.org/lmodel/calm/calmNode__controls> , <https://w3id.org/lmodel/calm/calmNode__description> , <https://w3id.org/lmodel/calm/calmNode__details> , <https://w3id.org/lmodel/calm/calmNode__interfaces> , <https://w3id.org/lmodel/calm/calmNode__metadata> , <https://w3id.org/lmodel/calm/calmNode__name> , <https://w3id.org/lmodel/calm/calmNode__node_type> , <https://w3id.org/lmodel/calm/calmNode__unique_id> , <https://w3id.org/lmodel/calm/calmRateUnit__per> , <https://w3id.org/lmodel/calm/calmRateUnit__rate> , <https://w3id.org/lmodel/calm/calmRelationshipType__composed_of> , <https://w3id.org/lmodel/calm/calmRelationshipType__connects> , <https://w3id.org/lmodel/calm/calmRelationshipType__deployed_in> , <https://w3id.org/lmodel/calm/calmRelationshipType__interacts> , <https://w3id.org/lmodel/calm/calmRelationshipType__options> , <https://w3id.org/lmodel/calm/calmRelationship__controls> , <https://w3id.org/lmodel/calm/calmRelationship__description> , <https://w3id.org/lmodel/calm/calmRelationship__metadata> , <https://w3id.org/lmodel/calm/calmRelationship__relationship_type> , <https://w3id.org/lmodel/calm/calmRelationship__unique_id> , <https://w3id.org/lmodel/calm/calmTimeUnit__unit_of_time> , <https://w3id.org/lmodel/calm/calmTimeUnit__value> , <https://w3id.org/lmodel/calm/calmTimeline__current_moment> , <https://w3id.org/lmodel/calm/calmTimeline__metadata> , <https://w3id.org/lmodel/calm/calmTimeline__moments> , <https://w3id.org/lmodel/calm/calmTransition__description> , <https://w3id.org/lmodel/calm/calmTransition__direction> , <https://w3id.org/lmodel/calm/calmTransition__relationship_unique_id> , <https://w3id.org/lmodel/calm/calmTransition__sequence_number> ;
 	linkml:source_file "calm.yaml" ;
-	linkml:source_file_date "2026-11-06T17:17:12"^^xsd:dateTime ;
-	linkml:source_file_size 3943 ;
+	linkml:source_file_date "2026-12-14T23:40:48"^^xsd:dateTime ;
+	linkml:source_file_size 4003 ;
 	linkml:types <https://w3id.org/lmodel/calm/CalmCronExpression> , <https://w3id.org/lmodel/calm/boolean> , <https://w3id.org/lmodel/calm/curie> , <https://w3id.org/lmodel/calm/date> , <https://w3id.org/lmodel/calm/date_or_datetime> , <https://w3id.org/lmodel/calm/datetime> , <https://w3id.org/lmodel/calm/decimal> , <https://w3id.org/lmodel/calm/double> , <https://w3id.org/lmodel/calm/float> , <https://w3id.org/lmodel/calm/integer> , <https://w3id.org/lmodel/calm/jsonpath> , <https://w3id.org/lmodel/calm/jsonpointer> , <https://w3id.org/lmodel/calm/ncname> , <https://w3id.org/lmodel/calm/nodeidentifier> , <https://w3id.org/lmodel/calm/objectidentifier> , <https://w3id.org/lmodel/calm/sparqlpath> , <https://w3id.org/lmodel/calm/string> , <https://w3id.org/lmodel/calm/time> , <https://w3id.org/lmodel/calm/uri> , <https://w3id.org/lmodel/calm/uriorcurie> .
 <https://w3id.org/lmodel/calm/calmArchitecture__adrs> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm"^^xsd:anyURI ;
@@ -618,13 +620,11 @@
 <https://w3id.org/lmodel/calm/calmDecorator__applies_to> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
 	skos:prefLabel "applies-to" ;
-	linkml:description "Array of unique-ids referencing nodes, relationships, flows, or other architecture elements" ;
+	linkml:description "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names" ;
 	linkml:domain_of <https://w3id.org/lmodel/calm/CalmDecorator> ;
-	linkml:minimum_cardinality 1 ;
 	linkml:multivalued true ;
 	linkml:owner <https://w3id.org/lmodel/calm/CalmDecorator> ;
 	linkml:range <https://w3id.org/lmodel/calm/string> ;
-	linkml:required true ;
 	linkml:slot_uri "https://w3id.org/lmodel/calm/applies_to"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/calmDecorator__data> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
@@ -660,7 +660,7 @@
 	skos:altLabel "target" ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
 	skos:prefLabel "target_architectures" ;
-	linkml:description "Array of file paths or URLs referencing the CALM architectures this decorator targets" ;
+	linkml:description "Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets" ;
 	linkml:domain_of <https://w3id.org/lmodel/calm/CalmDecorator> ;
 	linkml:minimum_cardinality 1 ;
 	linkml:multivalued true ;
@@ -671,7 +671,7 @@
 <https://w3id.org/lmodel/calm/calmDecorator__target_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_decorators"^^xsd:anyURI ;
 	skos:prefLabel "target-type" ;
-	linkml:description "Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements." ;
+	linkml:description "Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url." ;
 	linkml:domain_of <https://w3id.org/lmodel/calm/CalmDecorator> ;
 	linkml:list_elements_unique true ;
 	linkml:minimum_cardinality 1 ;
@@ -747,6 +747,33 @@
 	linkml:range <https://w3id.org/lmodel/calm/string> ;
 	linkml:required true ;
 	linkml:slot_uri "https://w3id.org/lmodel/calm/unique_id"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmFlowDocument__architecture_url> a linkml:SlotDefinition ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
+	skos:note "CALM also refuses an empty value, which LinkML cannot state, so an empty one is accepted here." ;
+	skos:prefLabel "architecture-url" ;
+	linkml:description "URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version" ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:range <https://w3id.org/lmodel/calm/string> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/architecture_url"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_id> a linkml:SlotDefinition ;
+	skos:altLabel "$id" ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
+	skos:prefLabel "flow_document_id" ;
+	linkml:description "URI that identifies this flow document" ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:range <https://w3id.org/lmodel/calm/string> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/flow_document_id"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmFlowDocument__flow_document_schema> a linkml:SlotDefinition ;
+	skos:altLabel "$schema" ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
+	skos:prefLabel "flow_document_schema" ;
+	linkml:description "URI of the schema that this flow document conforms to" ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmFlowDocument> ;
+	linkml:range <https://w3id.org/lmodel/calm/string> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/flow_document_schema"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/calmFlow__controls> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_flow"^^xsd:anyURI ;
 	skos:prefLabel "controls" ;
@@ -918,6 +945,30 @@
 	linkml:owner <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
 	linkml:range <https://w3id.org/lmodel/calm/string> ;
 	linkml:slot_uri "https://w3id.org/lmodel/calm/adrs"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmNodeMoment__decision_reason> a linkml:SlotDefinition ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
+	skos:prefLabel "decision-reason" ;
+	linkml:description "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs." ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:range <https://w3id.org/lmodel/calm/string> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/decision_reason"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmNodeMoment__decision_status> a linkml:SlotDefinition ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
+	skos:prefLabel "decision-status" ;
+	linkml:description "The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives." ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:range <https://w3id.org/lmodel/calm/CalmDecisionStatus> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/decision_status"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/calmNodeMoment__predecessor> a linkml:SlotDefinition ;
+	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
+	skos:prefLabel "predecessor" ;
+	linkml:description "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline." ;
+	linkml:domain_of <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:owner <https://w3id.org/lmodel/calm/CalmNodeMoment> ;
+	linkml:range <https://w3id.org/lmodel/calm/string> ;
+	linkml:slot_uri "https://w3id.org/lmodel/calm/predecessor"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/calmNodeMoment__valid_from> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_timeline"^^xsd:anyURI ;
 	skos:prefLabel "valid-from" ;
@@ -959,7 +1010,7 @@
 <https://w3id.org/lmodel/calm/calmNode__interfaces> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
 	skos:prefLabel "interfaces" ;
-	linkml:any_of _:c14n66 , _:c14n78 ;
+	linkml:any_of _:c14n67 , _:c14n78 ;
 	linkml:description "The interfaces the node exposes." ;
 	linkml:domain_of <https://w3id.org/lmodel/calm/CalmNode> ;
 	linkml:inlined_as_list true ;
@@ -990,7 +1041,7 @@
 <https://w3id.org/lmodel/calm/calmNode__node_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
 	skos:prefLabel "node-type" ;
-	linkml:any_of _:c14n19 , _:c14n86 ;
+	linkml:any_of _:c14n22 , _:c14n87 ;
 	linkml:description "What kind of node this is, one of CALM's built-in types or any other name." ;
 	linkml:domain_of <https://w3id.org/lmodel/calm/CalmNode> ;
 	linkml:owner <https://w3id.org/lmodel/calm/CalmNode> ;
@@ -1106,14 +1157,6 @@
 	linkml:owner <https://w3id.org/lmodel/calm/CalmRelationship> ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmMetadata> ;
 	linkml:slot_uri "https://w3id.org/lmodel/calm/metadata"^^xsd:anyURI .
-<https://w3id.org/lmodel/calm/calmRelationship__protocol> a linkml:SlotDefinition ;
-	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
-	skos:prefLabel "protocol" ;
-	linkml:description "The protocol a connection uses." ;
-	linkml:domain_of <https://w3id.org/lmodel/calm/CalmRelationship> ;
-	linkml:owner <https://w3id.org/lmodel/calm/CalmRelationship> ;
-	linkml:range <https://w3id.org/lmodel/calm/CalmProtocol> ;
-	linkml:slot_uri "https://w3id.org/lmodel/calm/protocol"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/calmRelationship__relationship_type> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/calm/calm_core"^^xsd:anyURI ;
 	skos:prefLabel "relationship-type" ;
@@ -1222,6 +1265,7 @@
 	linkml:range <https://w3id.org/lmodel/calm/integer> ;
 	linkml:required true ;
 	linkml:slot_uri "https://w3id.org/lmodel/calm/sequence_number"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/chosen> linkml:description "Taken over the other futures that branch from the same moment." .
 <https://w3id.org/lmodel/calm/composed_of> a linkml:SlotDefinition ;
 	skos:prefLabel "composed-of" ;
 	linkml:description "Nodes that make up a container node." ;
@@ -1321,6 +1365,13 @@
 	linkml:description "A real number with arbitrary precision that conforms to the xsd:decimal specification" ;
 	linkml:imported_from "linkml:types" ;
 	linkml:uri "http://www.w3.org/2001/XMLSchema#decimal"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/decision_reason> a linkml:SlotDefinition ;
+	skos:prefLabel "decision-reason" ;
+	linkml:description "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs." .
+<https://w3id.org/lmodel/calm/decision_status> a linkml:SlotDefinition ;
+	skos:prefLabel "decision-status" ;
+	linkml:description "The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives." ;
+	linkml:range <https://w3id.org/lmodel/calm/CalmDecisionStatus> .
 <https://w3id.org/lmodel/calm/decorator_schema> a linkml:SlotDefinition ;
 	skos:altLabel "$schema" ;
 	linkml:description "URI of the schema that this decorator conforms to, for example a decorator standard" .
@@ -1391,6 +1442,13 @@
 	linkml:description "A real number that conforms to the xsd:float specification" ;
 	linkml:imported_from "linkml:types" ;
 	linkml:uri "http://www.w3.org/2001/XMLSchema#float"^^xsd:anyURI .
+<https://w3id.org/lmodel/calm/flow> linkml:description "A flow document, which names the architecture its flow crosses." .
+<https://w3id.org/lmodel/calm/flow_document_id> a linkml:SlotDefinition ;
+	skos:altLabel "$id" ;
+	linkml:description "URI that identifies this flow document" .
+<https://w3id.org/lmodel/calm/flow_document_schema> a linkml:SlotDefinition ;
+	skos:altLabel "$schema" ;
+	linkml:description "URI of the schema that this flow document conforms to" .
 <https://w3id.org/lmodel/calm/flows> a linkml:SlotDefinition ;
 	linkml:description "The business flows that run across the architecture." ;
 	linkml:inlined_as_list true ;
@@ -1413,7 +1471,7 @@
 	linkml:range <https://w3id.org/lmodel/calm/CalmInteractsType> ;
 	linkml:value_presence "PRESENT" .
 <https://w3id.org/lmodel/calm/interfaces> a linkml:SlotDefinition ;
-	linkml:any_of _:c14n61 , _:c14n73 ;
+	linkml:any_of _:c14n63 , _:c14n73 ;
 	linkml:description "The interfaces the node exposes." , "The unique-ids of the node's interfaces this end uses." ;
 	linkml:inlined_as_list true ;
 	linkml:multivalued true ;
@@ -1439,7 +1497,6 @@
 	linkml:repr "str" ;
 	linkml:uri "http://www.w3.org/2001/XMLSchema#string"^^xsd:anyURI .
 <https://w3id.org/lmodel/calm/ldap> linkml:description "A directory service reached over LDAP." .
-<https://w3id.org/lmodel/calm/mTLS> linkml:description "TLS in which both ends present a certificate." .
 <https://w3id.org/lmodel/calm/metadata> a linkml:SlotDefinition ;
 	linkml:description "Free-form metadata about the architecture." , "Free-form metadata about this flow." , "Free-form metadata about this node." , "Free-form metadata about this relationship." , "Free-form metadata about this timeline." ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmMetadata> .
@@ -1478,7 +1535,7 @@
 	linkml:required true .
 <https://w3id.org/lmodel/calm/node_type> a linkml:SlotDefinition ;
 	skos:prefLabel "node-type" ;
-	linkml:any_of _:c14n10 , _:c14n20 ;
+	linkml:any_of _:c14n12 , _:c14n23 ;
 	linkml:description "What kind of node this is, one of CALM's built-in types or any other name." ;
 	linkml:equals_string "moment" ;
 	linkml:required true .
@@ -1518,9 +1575,9 @@
 	linkml:description "The time unit defining the rate interval." ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmRateInterval> ;
 	linkml:required true .
-<https://w3id.org/lmodel/calm/protocol> a linkml:SlotDefinition ;
-	linkml:description "The protocol a connection uses." ;
-	linkml:range <https://w3id.org/lmodel/calm/CalmProtocol> .
+<https://w3id.org/lmodel/calm/predecessor> a linkml:SlotDefinition ;
+	linkml:description "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline." .
+<https://w3id.org/lmodel/calm/proposed> linkml:description "Still open, with no decision taken." .
 <https://w3id.org/lmodel/calm/quarter> linkml:description "Per quarter of a year." .
 <https://w3id.org/lmodel/calm/quarters> linkml:description "Quarters of a year." .
 <https://w3id.org/lmodel/calm/rate> a linkml:SlotDefinition ;
@@ -1529,6 +1586,7 @@
 	linkml:minimum_value "0"^^linkml:\@id ;
 	linkml:range <https://w3id.org/lmodel/calm/decimal> ;
 	linkml:required true .
+<https://w3id.org/lmodel/calm/rejected> linkml:description "Weighed against the other futures from that moment, and not taken." .
 <https://w3id.org/lmodel/calm/relationship_type> a linkml:SlotDefinition ;
 	skos:prefLabel "relationship-type" ;
 	linkml:description "The kind of the relationship and the nodes it links." ;
@@ -1596,13 +1654,13 @@
 <https://w3id.org/lmodel/calm/system> linkml:description "A system made of other nodes." .
 <https://w3id.org/lmodel/calm/target_architectures> a linkml:SlotDefinition ;
 	skos:altLabel "target" ;
-	linkml:description "Array of file paths or URLs referencing the CALM architectures this decorator targets" ;
+	linkml:description "Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets" ;
 	linkml:minimum_cardinality 1 ;
 	linkml:multivalued true ;
 	linkml:required true .
 <https://w3id.org/lmodel/calm/target_type> a linkml:SlotDefinition ;
 	skos:prefLabel "target-type" ;
-	linkml:description "Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements." ;
+	linkml:description "Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url." ;
 	linkml:list_elements_unique true ;
 	linkml:minimum_cardinality 1 ;
 	linkml:multivalued true ;
@@ -1671,99 +1729,99 @@
 <https://w3id.org/lmodel/calm/years> linkml:description "Years." .
 _:c14n0 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n10 a linkml:AnonymousSlotExpression ;
+_:c14n10 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n11 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/calm/interacts> .
+_:c14n12 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/calm/string> .
-_:c14n12 linkml:per "millisecond" ;
+_:c14n14 linkml:per "millisecond" ;
 	linkml:rate 5 .
-_:c14n13 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n14 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
 _:c14n15 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n17 a linkml:AnonymousClassExpression ;
+_:c14n16 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n17 sh:namespace "https://calm.finos.org/release/1.4/meta/"^^xsd:anyURI ;
+	sh:prefix "calm_meta" .
+_:c14n18 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n20 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/calm/config> .
-_:c14n19 a linkml:AnonymousSlotExpression ;
+_:c14n22 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/calm/string> .
-_:c14n20 a linkml:AnonymousSlotExpression ;
+_:c14n23 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmNodeTypeDefinition> .
-_:c14n21 a linkml:AnonymousSlotExpression ;
+_:c14n24 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmControl> .
-_:c14n23 skos:example "v1.3" ;
-	linkml:tag "upstream_tag"^^xsd:anyURI .
-_:c14n26 a linkml:AnonymousClassExpression ;
+_:c14n28 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/calm/composed_of> .
-_:c14n27 qudt:unit <https://w3id.org/lmodel/calm/days> ;
+_:c14n29 qudt:unit <https://w3id.org/lmodel/calm/days> ;
 	skos:example 7 .
-_:c14n28 sh:namespace "http://schema.org/"^^xsd:anyURI ;
-	sh:prefix "schema" .
-_:c14n29 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n3 a linkml:Example ;
-	skos:example "30 14 1 * 5" .
-_:c14n30 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/calm/details> .
-_:c14n32 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n33 qudt:unit <https://w3id.org/lmodel/calm/seconds> ;
-	skos:example 30 .
-_:c14n35 qudt:unit <https://w3id.org/lmodel/calm/minutes> ;
-	skos:example 15 .
-_:c14n36 qudt:unit <https://w3id.org/lmodel/calm/hours> ;
-	skos:example 1 .
-_:c14n37 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n38 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n4 a linkml:Example .
-_:c14n40 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/calm/deployed_in> .
-_:c14n45 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n46 sh:namespace "https://w3id.org/lmodel/calm/"^^xsd:anyURI ;
-	sh:prefix "calm" .
-_:c14n47 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n48 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/calm/connects> .
-_:c14n49 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/calm/node_type> .
-_:c14n5 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n51 a linkml:ExtraSlotsExpression ;
-	linkml:range_expression _:c14n21 .
-_:c14n52 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n54 skos:example "Apache-2.0" ;
-	linkml:tag "upstream_license"^^xsd:anyURI .
-_:c14n57 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n58 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n59 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
-_:c14n60 skos:example "47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d" ;
+_:c14n3 skos:example "100187620ff1c874d865f75b5a0422b70ddf69a4" ;
 	linkml:tag "upstream_commit"^^xsd:anyURI .
-_:c14n61 a linkml:AnonymousSlotExpression ;
-	linkml:inlined true ;
-	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> .
-_:c14n62 skos:example "2026-10-24" ;
-	linkml:tag "upstream_release_date"^^xsd:anyURI .
-_:c14n64 a linkml:Example ;
-	skos:example "15 10 * * *" .
-_:c14n66 a linkml:AnonymousSlotExpression ;
-	linkml:inlined true ;
-	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> .
-_:c14n67 a linkml:ExtraSlotsExpression ;
+_:c14n30 sh:namespace "http://schema.org/"^^xsd:anyURI ;
+	sh:prefix "schema" .
+_:c14n31 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
+_:c14n32 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/calm/details> .
+_:c14n34 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n35 qudt:unit <https://w3id.org/lmodel/calm/seconds> ;
+	skos:example 30 .
+_:c14n37 qudt:unit <https://w3id.org/lmodel/calm/minutes> ;
+	skos:example 15 .
+_:c14n38 qudt:unit <https://w3id.org/lmodel/calm/hours> ;
+	skos:example 1 .
+_:c14n39 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n4 skos:example "2026-12-12" ;
+	linkml:tag "upstream_release_date"^^xsd:anyURI .
+_:c14n40 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n42 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/calm/deployed_in> .
+_:c14n48 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n49 sh:namespace "https://w3id.org/lmodel/calm/"^^xsd:anyURI ;
+	sh:prefix "calm" .
+_:c14n5 a linkml:Example ;
+	skos:example "30 14 1 * 5" .
+_:c14n50 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n51 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/calm/connects> .
+_:c14n52 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/calm/node_type> .
+_:c14n54 a linkml:ExtraSlotsExpression ;
+	linkml:range_expression _:c14n24 .
+_:c14n55 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n57 skos:example "Apache-2.0" ;
+	linkml:tag "upstream_license"^^xsd:anyURI .
+_:c14n6 a linkml:Example .
+_:c14n60 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n61 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n62 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n63 a linkml:AnonymousSlotExpression ;
+	linkml:inlined true ;
+	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> .
+_:c14n65 a linkml:Example ;
+	skos:example "15 10 * * *" .
+_:c14n67 a linkml:AnonymousSlotExpression ;
+	linkml:inlined true ;
+	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceDefinition> .
 _:c14n68 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n69 linkml:per "second" ;
+_:c14n69 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n7 a linkml:ExtraSlotsExpression ;
+	linkml:allowed true .
+_:c14n70 linkml:per "second" ;
 	linkml:rate 30 .
-_:c14n7 linkml:per "minute" ;
-	linkml:rate 1000 .
-_:c14n70 sh:namespace "https://calm.finos.org/release/1.3/meta/"^^xsd:anyURI ;
-	sh:prefix "calm_meta" .
 _:c14n73 a linkml:AnonymousSlotExpression ;
 	linkml:inlined true ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceType> .
@@ -1776,36 +1834,36 @@ _:c14n77 a linkml:ExtraSlotsExpression ;
 _:c14n78 a linkml:AnonymousSlotExpression ;
 	linkml:inlined true ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmInterfaceType> .
-_:c14n8 a linkml:ExtraSlotsExpression ;
-	linkml:allowed true .
 _:c14n80 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
 _:c14n82 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/calm/config_url> .
 _:c14n83 a linkml:Example ;
 	skos:example "0 0 * * 0" .
-_:c14n85 a linkml:ExtraSlotsExpression ;
+_:c14n84 skos:example "v1.4" ;
+	linkml:tag "upstream_tag"^^xsd:anyURI .
+_:c14n86 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n86 a linkml:AnonymousSlotExpression ;
+_:c14n87 a linkml:AnonymousSlotExpression ;
 	linkml:range <https://w3id.org/lmodel/calm/CalmNodeTypeDefinition> .
-_:c14n88 a linkml:ExtraSlotsExpression ;
+_:c14n89 a linkml:ExtraSlotsExpression ;
 	linkml:allowed true .
-_:c14n9 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/calm/interacts> .
-_:c14n90 sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
+_:c14n9 linkml:per "minute" ;
+	linkml:rate 1000 .
+_:c14n91 sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
 	sh:prefix "linkml" .
-_:c14n91 a linkml:Example ;
-	linkml:object _:c14n69 .
 _:c14n92 a linkml:Example ;
-	linkml:object _:c14n12 .
+	linkml:object _:c14n9 .
 _:c14n93 a linkml:Example ;
-	linkml:object _:c14n7 .
+	linkml:object _:c14n14 .
 _:c14n94 a linkml:Example ;
-	linkml:object _:c14n36 .
+	linkml:object _:c14n70 .
 _:c14n95 a linkml:Example ;
 	linkml:object _:c14n35 .
 _:c14n96 a linkml:Example ;
-	linkml:object _:c14n27 .
+	linkml:object _:c14n37 .
 _:c14n97 a linkml:Example ;
-	linkml:object _:c14n33 .
+	linkml:object _:c14n29 .
+_:c14n98 a linkml:Example ;
+	linkml:object _:c14n38 .
 

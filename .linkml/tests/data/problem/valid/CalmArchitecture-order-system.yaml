@@ -57,7 +57,6 @@ relationships:
           node: order-service
           interfaces:
             - order-api
-    protocol: HTTPS
     controls: *id001
   - unique-id: orders-in-cluster
     relationship-type:

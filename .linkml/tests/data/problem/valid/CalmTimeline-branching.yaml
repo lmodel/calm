@@ -1,0 +1,33 @@
+# A timeline that branches after go-live into two futures, of which one was chosen.
+current-moment: go-live
+moments:
+  - unique-id: pilot
+    node-type: moment
+    name: Pilot
+    description: The pilot.
+    details:
+      detailed-architecture: https://example.org/pilot.json
+  - unique-id: go-live
+    node-type: moment
+    name: Go-live
+    description: The first release.
+    predecessor: pilot
+    details:
+      detailed-architecture: https://example.org/live.json
+  - unique-id: scale-out
+    node-type: moment
+    name: Scale out
+    description: More instances of the order service.
+    predecessor: go-live
+    decision-status: chosen
+    details:
+      detailed-architecture: https://example.org/scale-out.json
+  - unique-id: re-platform
+    node-type: moment
+    name: Re-platform
+    description: The order service on another platform.
+    predecessor: go-live
+    decision-status: rejected
+    decision-reason: The move costs more than it saves.
+    details:
+      detailed-architecture: https://example.org/re-platform.json

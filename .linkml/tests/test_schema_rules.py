@@ -123,7 +123,7 @@ SHARED_WITH_NEIGHBOURS = {name: set() for name in NEIGHBOURS} | {
 # The classes `just lokf-adapt` re-roots on Concept. The README lists these and the
 # classes under them for the plugins' Known LOKF types setting.
 ROOTS = {"CalmNode", "CalmRelationship", "CalmFlow", "CalmControlRequirement"}
-KNOWN_TYPES = ROOTS | {"CalmNodeMoment"}
+KNOWN_TYPES = ROOTS | {"CalmFlowDocument", "CalmNodeMoment"}
 
 MAPPING_KEYS = (
     "mappings",
@@ -247,10 +247,10 @@ def test_every_mapping_names_a_published_definition():
     renders, and each address resolves in the pinned copy of CALM's files."""
     doc = yaml.safe_load(COPY.read_text())
     base = doc["prefixes"]["calm_meta"]
-    published = ROOT / "upstream" / "calm-schema" / "v1.3" / "schema"
+    published = ROOT / "upstream" / "calm-schema" / "v1.4" / "schema"
     mappings = list(_mappings(doc))
     assert {m.partition(":")[0] for m in mappings} == {"calm_meta"}
-    assert base == "https://calm.finos.org/release/1.3/meta/"
+    assert base == "https://calm.finos.org/release/1.4/meta/"
     for mapping in mappings:
         file, _, pointer = mapping.partition(":")[2].partition("#")
         node = json.loads((published / file).read_text(encoding="utf-8"))

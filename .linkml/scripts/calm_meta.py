@@ -14,20 +14,22 @@ This script runs the generator once and shapes its output into CALM's layout:
 - ``$schema`` is draft 2020-12, ``$id`` is CALM's address, and the keys are CALM's,
   which the slots carry as aliases.
 
-linkml 1.12.1's generator needs five repairs here, each a fault of the generator:
+linkml 1.12.1's generator needs six repairs here, each a fault of the generator:
 the conditions of ``exactly_one_of`` and ``all_of`` name slots rather than their
 aliases; a slot that is not required still admits ``null`` through an enum or an
 ``extra_slots`` range, despite ``--no-include-null``; ``linkml:Any`` excludes arrays;
-``list_elements_unique`` writes no ``uniqueItems``; and ``ifabsent`` writes no
-``default``.
+``list_elements_unique`` writes no ``uniqueItems``; ``ifabsent`` writes no
+``default``; and a class's ``deprecated`` writes no ``deprecated``.
 
-Four things LinkML cannot state are written from the model by rule: an enum that a
+Five things LinkML cannot state are written from the model by rule: an enum that a
 slot only ever offers beside a free string is published open, as CALM's
 ``node-type-definition`` is; each type with an exact mapping becomes a definition;
-``NAMED_ARRAYS`` hoists the one array CALM names, ``option-type``; and a slot that
-lists one key under ``aliases`` takes it as its key here alone. That keeps ``$schema``
-out of gen-python's attribute names, and ``source``, ``target``, ``unit`` and
-``type`` out of the JSON-LD keys a composite with LOKF shares.
+``NAMED_ARRAYS`` hoists the one array CALM names, ``option-type``;
+``ROOT_REFERENCES`` gives the one file whose root refers to a definition, flow.json;
+and a slot that lists one key under ``aliases`` takes it as its key here alone. That
+keeps ``$schema`` and ``$id`` out of gen-python's attribute names, and ``source``,
+``target``, ``unit`` and ``type`` out of the JSON-LD keys a composite with LOKF
+shares.
 
 calm.json and calm-timeline.json declare CALM's vocabulary beside JSON Schema's and
 define nothing, so they are copied from upstream/ unchanged.
@@ -55,10 +57,10 @@ from linkml_runtime.utils.schemaview import SchemaView
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "src" / "calm" / "schema"
 SCHEMA = SCHEMA_DIR / "calm.yaml"
-UPSTREAM = ROOT / "upstream" / "calm-schema" / "v1.3" / "schema"
+UPSTREAM = ROOT / "upstream" / "calm-schema" / "v1.4" / "schema"
 OUTPUT = ROOT / "meta"
 
-META_BASE = "https://calm.finos.org/release/1.3/meta/"
+META_BASE = "https://calm.finos.org/release/1.4/meta/"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 TOP_CLASS = "CalmArchitecture"
 UMBRELLA = "calm"
@@ -81,12 +83,17 @@ XSD = "http://www.w3.org/2001/XMLSchema#"
 # CALM names one array, the options of a relationship, as a definition of its own.
 NAMED_ARRAYS = {("CalmRelationshipType", "options"): ("core.json", "option-type")}
 
+# A file whose root is a reference to one of its own definitions: flow.json validates
+# a flow in a document of its own through flow-document.
+ROOT_REFERENCES = {"flow.json": "CalmFlowDocument"}
+
 # The order CALM's files give their keys, so a diff against them reads easily.
 KEY_ORDER = (
     "$schema",
     "$id",
     "title",
     "description",
+    "deprecated",
     "type",
     "enum",
     "const",
@@ -105,6 +112,7 @@ KEY_ORDER = (
     "allOf",
     "not",
     "examples",
+    "$ref",
     "defs",
 )
 CONDITIONALS = ("allOf", "anyOf", "oneOf", "not", "if", "then", "else")
@@ -248,6 +256,8 @@ class Shaper:
                 match = re.fullmatch(r"string\((.*)\)", slot.ifabsent)
                 if match:
                     prop["default"] = match.group(1)
+        if self.sv.get_class(cls).deprecated:
+            schema["deprecated"] = True
         examples = (self.raw[self.module_of[cls]]["classes"][cls] or {}).get("examples")
         if examples:
             schema["examples"] = [example["object"] for example in examples]
@@ -425,6 +435,10 @@ class Shaper:
                 core = self.sv.schema_map["calm_core"]
                 doc["title"] = core.title
                 doc["description"] = " ".join(core.description.split())
+        for file, name in ROOT_REFERENCES.items():
+            if places[name][0] != file:
+                raise ValueError(f"{name} is not published in {file}")
+            files[file]["$ref"] = f"#/$defs/{name}"
 
         def rewrite(node, file):
             if isinstance(node, dict):
@@ -457,16 +471,16 @@ class Shaper:
         under aliases, or its name) and the slot's IRI. A value whose class is free in
         shape (metadata, a decorator's data, a configuration) is one JSON literal, a
         controls map is an index map, whose keys the RDF does not carry, and a typed
-        value such as sequence-number carries its datatype. $schema is left out: it is
-        JSON Schema's keyword on a document, not CALM data. A key that two classes give
-        different IRIs or datatypes is refused, so the context stays one meaning per
-        key, as the schema is built to be.
+        value such as sequence-number carries its datatype. $schema and $id are left
+        out: they are JSON Schema's keywords on a document, not CALM data. A key that
+        two classes give different IRIs or datatypes is refused, so the context stays
+        one meaning per key, as the schema is built to be.
         """
         terms: dict[str, dict] = {}
         for cls in sorted(self.sv.all_classes()):
             for slot in self.sv.class_induced_slots(cls):
                 key = slot.alias or (slot.aliases[0] if slot.aliases else slot.name)
-                if key == "$schema":
+                if key in ("$schema", "$id"):
                     continue
                 term = {"@id": self.sv.get_uri(slot, expand=False)}
                 if slot.range in self.sv.all_classes():

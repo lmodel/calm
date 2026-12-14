@@ -2,17 +2,17 @@ name: calm
 annotations:
   upstream_tag:
     tag: upstream_tag
-    value: v1.3
+    value: v1.4
   upstream_commit:
     tag: upstream_commit
-    value: 47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d
+    value: 100187620ff1c874d865f75b5a0422b70ddf69a4
   upstream_release_date:
     tag: upstream_release_date
-    value: '2026-10-24'
+    value: '2026-12-12'
   upstream_license:
     tag: upstream_license
     value: Apache-2.0
-description: A LinkML model of CALM 1.3, the Common Architecture Language Model of
+description: A LinkML model of CALM 1.4, the Common Architecture Language Model of
   FINOS's Architecture as Code project. Each module renders one file of the CALM Meta
   Schema and keeps CALM's keys, so a CALM document validates here unchanged, and CALM's
   JSON Schema files can be generated from the model.
@@ -21,18 +21,19 @@ comments:
 - A slot whose name differs from CALM's key carries the key as its alias, such as
   unique_id for unique-id. scripts/calm_meta.py writes CALM's files with the aliases
   as keys, which plain gen-json-schema does only with --preserve-names.
-- Six slots list CALM's key under aliases instead, so that only CALM's files carry
+- Eight slots list CALM's key under aliases instead, so that only CALM's files carry
   it. Five are source_end, destination_end, target_architectures, unit_of_time and
   decorator_type, because LOKF defines source, target, unit and type with other meanings,
-  and a composite's JSON-LD context gives each key one IRI. The sixth, decorator_schema,
-  holds $schema, which gen-python would make an attribute's name.
+  and a composite's JSON-LD context gives each key one IRI. The other three, decorator_schema,
+  flow_document_schema and flow_document_id, hold $schema and $id, which gen-python
+  would make attributes' names.
 - 'A reference to a node, relationship or moment is its unique-id, a string, as CALM
   gives it. No slot is an identifier: gen-python in linkml 1.12.1 names an identifier''s
   type from its alias, and the hyphen in unique-id makes that name invalid Python.'
 - calm.json and calm-timeline.json declare CALM's vocabulary beside JSON Schema's
   own and hold no definition, so no module renders them; the build copies them from
   upstream/.
-source: https://github.com/finos/calm-schema/tree/47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d/schema
+source: https://github.com/finos/calm-schema/tree/100187620ff1c874d865f75b5a0422b70ddf69a4/schema
 see_also:
 - https://lmodel.github.io/calm
 - https://calm.finos.org/
@@ -43,7 +44,7 @@ keywords:
 - CALM
 - FINOS
 id: https://w3id.org/lmodel/calm
-version: '1.3'
+version: '1.4'
 imports:
 - linkml:types
 - calm_control
@@ -62,7 +63,7 @@ prefixes:
     prefix_reference: https://w3id.org/lmodel/calm/
   calm_meta:
     prefix_prefix: calm_meta
-    prefix_reference: https://calm.finos.org/release/1.3/meta/
+    prefix_reference: https://calm.finos.org/release/1.4/meta/
   linkml:
     prefix_prefix: linkml
     prefix_reference: https://w3id.org/linkml/
@@ -343,12 +344,9 @@ types:
   CalmCronExpression:
     name: CalmCronExpression
     definition_uri: https://w3id.org/lmodel/calm/CalmCronExpression
-    description: A valid Unix-style cron expression.
+    description: 'A Unix-style cron expression with the five time and date fields
+      of GNU crontab: https://www.gnu.org/software/mcron/manual/html_node/Crontab-file.html'
     title: Cron Expression
-    comments:
-    - CALM's pattern accepts only numbers, so it refuses all three of CALM's own examples,
-      each of which holds an asterisk. The build copies the examples as CALM gives
-      them, and tests/test_parity.py records the fault.
     examples:
     - value: 0 0 * * 0
     - value: 30 14 1 * 5
@@ -359,52 +357,8 @@ types:
     typeof: string
     base: str
     uri: xsd:string
-    pattern: ^([0-5]?\d)\s([01]?\d|2[0-3])\s(3[01]|[12]\d|0?[1-9])\s(1[0-2]|0?[1-9])\s([0-6])$
+    pattern: ^((\*(/0*[1-9]\d*)?|([0-5]?\d)(-([0-5]?\d)(/0*[1-9]\d*)?)?)(,(\*(/0*[1-9]\d*)?|([0-5]?\d)(-([0-5]?\d)(/0*[1-9]\d*)?)?))*)\s+((\*(/0*[1-9]\d*)?|([01]?\d|2[0-3])(-([01]?\d|2[0-3])(/0*[1-9]\d*)?)?)(,(\*(/0*[1-9]\d*)?|([01]?\d|2[0-3])(-([01]?\d|2[0-3])(/0*[1-9]\d*)?)?))*)\s+((\*(/0*[1-9]\d*)?|([012]?\d|3[01])(-([012]?\d|3[01])(/0*[1-9]\d*)?)?)(,(\*(/0*[1-9]\d*)?|([012]?\d|3[01])(-([012]?\d|3[01])(/0*[1-9]\d*)?)?))*)\s+((\*(/0*[1-9]\d*)?|(0?\d|1[0-2])(-(0?\d|1[0-2])(/0*[1-9]\d*)?)?)(,(\*(/0*[1-9]\d*)?|(0?\d|1[0-2])(-(0?\d|1[0-2])(/0*[1-9]\d*)?)?))*|[Jj][Aa][Nn]|[Ff][Ee][Bb]|[Mm][Aa][Rr]|[Aa][Pp][Rr]|[Mm][Aa][Yy]|[Jj][Uu][Nn]|[Jj][Uu][Ll]|[Aa][Uu][Gg]|[Ss][Ee][Pp]|[Oo][Cc][Tt]|[Nn][Oo][Vv]|[Dd][Ee][Cc])\s+((\*(/0*[1-9]\d*)?|([0-7])(-([0-7])(/0*[1-9]\d*)?)?)(,(\*(/0*[1-9]\d*)?|([0-7])(-([0-7])(/0*[1-9]\d*)?)?))*|[Ss][Uu][Nn]|[Mm][Oo][Nn]|[Tt][Uu][Ee]|[Ww][Ee][Dd]|[Tt][Hh][Uu]|[Ff][Rr][Ii]|[Ss][Aa][Tt])$
 enums:
-  CalmProtocol:
-    name: CalmProtocol
-    definition_uri: https://w3id.org/lmodel/calm/CalmProtocol
-    description: The protocol a relationship uses.
-    from_schema: https://w3id.org/lmodel/calm/calm_core
-    exact_mappings:
-    - calm_meta:core.json#/defs/protocol
-    permissible_values:
-      HTTP:
-        text: HTTP
-        description: Hypertext Transfer Protocol.
-      HTTPS:
-        text: HTTPS
-        description: HTTP over TLS.
-      FTP:
-        text: FTP
-        description: File Transfer Protocol.
-      SFTP:
-        text: SFTP
-        description: SSH File Transfer Protocol.
-      JDBC:
-        text: JDBC
-        description: Java Database Connectivity.
-      WebSocket:
-        text: WebSocket
-        description: The WebSocket protocol.
-      SocketIO:
-        text: SocketIO
-        description: The Socket.IO protocol.
-      LDAP:
-        text: LDAP
-        description: Lightweight Directory Access Protocol.
-      AMQP:
-        text: AMQP
-        description: Advanced Message Queuing Protocol.
-      TLS:
-        text: TLS
-        description: Transport Layer Security.
-      mTLS:
-        text: mTLS
-        description: TLS in which both ends present a certificate.
-      TCP:
-        text: TCP
-        description: Transmission Control Protocol.
   CalmNodeTypeDefinition:
     name: CalmNodeTypeDefinition
     definition_uri: https://w3id.org/lmodel/calm/CalmNodeTypeDefinition
@@ -456,6 +410,21 @@ enums:
         text: destination-to-source
         description: From the relationship's destination back to its source.
         title: destination to source
+  CalmDecisionStatus:
+    name: CalmDecisionStatus
+    definition_uri: https://w3id.org/lmodel/calm/CalmDecisionStatus
+    description: Where the decision on one of a timeline's possible futures stands.
+    from_schema: https://w3id.org/lmodel/calm/calm_timeline
+    permissible_values:
+      proposed:
+        text: proposed
+        description: Still open, with no decision taken.
+      chosen:
+        text: chosen
+        description: Taken over the other futures that branch from the same moment.
+      rejected:
+        text: rejected
+        description: Weighed against the other futures from that moment, and not taken.
   CalmDecoratorTargetType:
     name: CalmDecoratorTargetType
     definition_uri: https://w3id.org/lmodel/calm/CalmDecoratorTargetType
@@ -465,6 +434,9 @@ enums:
       architecture:
         text: architecture
         description: An architecture document.
+      flow:
+        text: flow
+        description: A flow document, which names the architecture its flow crosses.
   CalmTimeUnitName:
     name: CalmTimeUnitName
     definition_uri: https://w3id.org/lmodel/calm/CalmTimeUnitName
@@ -912,16 +884,6 @@ slots:
     required: true
     inlined: true
     inlined_as_list: true
-  calmRelationship__protocol:
-    name: calmRelationship__protocol
-    description: The protocol a connection uses.
-    from_schema: https://w3id.org/lmodel/calm/calm_core
-    slot_uri: calm:protocol
-    alias: protocol
-    owner: CalmRelationship
-    domain_of:
-    - CalmRelationship
-    range: CalmProtocol
   calmRelationship__metadata:
     name: calmRelationship__metadata
     description: Free-form metadata about this relationship.
@@ -1290,6 +1252,45 @@ slots:
     domain_of:
     - CalmTransition
     range: CalmTransitionDirection
+  calmFlowDocument__flow_document_schema:
+    name: calmFlowDocument__flow_document_schema
+    description: URI of the schema that this flow document conforms to
+    from_schema: https://w3id.org/lmodel/calm/calm_flow
+    aliases:
+    - $schema
+    slot_uri: calm:flow_document_schema
+    alias: flow_document_schema
+    owner: CalmFlowDocument
+    domain_of:
+    - CalmFlowDocument
+    range: string
+  calmFlowDocument__flow_document_id:
+    name: calmFlowDocument__flow_document_id
+    description: URI that identifies this flow document
+    from_schema: https://w3id.org/lmodel/calm/calm_flow
+    aliases:
+    - $id
+    slot_uri: calm:flow_document_id
+    alias: flow_document_id
+    owner: CalmFlowDocument
+    domain_of:
+    - CalmFlowDocument
+    range: string
+  calmFlowDocument__architecture_url:
+    name: calmFlowDocument__architecture_url
+    description: URL or path of the architecture whose relationships the transitions
+      name. A URL with a version resolves to that version; a URL with no version resolves
+      to the latest version
+    comments:
+    - CALM also refuses an empty value, which LinkML cannot state, so an empty one
+      is accepted here.
+    from_schema: https://w3id.org/lmodel/calm/calm_flow
+    slot_uri: calm:architecture_url
+    alias: architecture-url
+    owner: CalmFlowDocument
+    domain_of:
+    - CalmFlowDocument
+    range: string
   calmTimeline__current_moment:
     name: calmTimeline__current_moment
     description: The unique-id of the current architecture moment within the timeline.
@@ -1350,6 +1351,47 @@ slots:
     - CalmNodeMoment
     range: string
     multivalued: true
+  calmNodeMoment__predecessor:
+    name: calmNodeMoment__predecessor
+    description: The unique-id of the moment that this moment follows. Moments that
+      have the same predecessor are alternative futures. If one moment in a timeline
+      has a predecessor, all moments except one root moment must have one, and the
+      moments make a tree. If no moment has a predecessor, the order of the moments
+      array is the order of the timeline.
+    from_schema: https://w3id.org/lmodel/calm/calm_timeline
+    slot_uri: calm:predecessor
+    alias: predecessor
+    owner: CalmNodeMoment
+    domain_of:
+    - CalmNodeMoment
+    range: string
+  calmNodeMoment__decision_status:
+    name: calmNodeMoment__decision_status
+    description: 'The decision state of a future moment. proposed: under consideration.
+      chosen: the alternative selected at a branch. rejected: an alternative considered
+      at a branch and not selected. A decision that changes before it is in effect
+      is removed in a new version of the timeline. A moment that was in effect and
+      was then replaced keeps its place in the history, and the moment that replaced
+      it follows it. A moment on the path from the root to current-moment has no decision-status,
+      or chosen if it was one of several alternatives.'
+    from_schema: https://w3id.org/lmodel/calm/calm_timeline
+    slot_uri: calm:decision_status
+    alias: decision-status
+    owner: CalmNodeMoment
+    domain_of:
+    - CalmNodeMoment
+    range: CalmDecisionStatus
+  calmNodeMoment__decision_reason:
+    name: calmNodeMoment__decision_reason
+    description: Why this moment has its decision-status, for example why it was rejected.
+      For the full decision record, link an ADR in adrs.
+    from_schema: https://w3id.org/lmodel/calm/calm_timeline
+    slot_uri: calm:decision_reason
+    alias: decision-reason
+    owner: CalmNodeMoment
+    domain_of:
+    - CalmNodeMoment
+    range: string
   calmDecorator__decorator_schema:
     name: calmDecorator__decorator_schema
     description: URI of the schema that this decorator conforms to, for example a
@@ -1390,9 +1432,9 @@ slots:
     required: true
   calmDecorator__target_type:
     name: calmDecorator__target_type
-    description: Optional array of the types of CALM document that this decorator
-      can target. The only type is architecture, because applies-to holds the unique-ids
-      of architecture elements.
+    description: 'Optional array of the types of CALM document that this decorator
+      can target: architecture, or flow for a flow document that names its architecture
+      in architecture-url.'
     from_schema: https://w3id.org/lmodel/calm/calm_decorators
     slot_uri: calm:target_type
     list_elements_unique: true
@@ -1405,8 +1447,8 @@ slots:
     minimum_cardinality: 1
   calmDecorator__target_architectures:
     name: calmDecorator__target_architectures
-    description: Array of file paths or URLs referencing the CALM architectures this
-      decorator targets
+    description: Array of file paths or URLs referencing the CALM architectures or
+      flow documents this decorator targets
     from_schema: https://w3id.org/lmodel/calm/calm_decorators
     aliases:
     - target
@@ -1421,8 +1463,10 @@ slots:
     minimum_cardinality: 1
   calmDecorator__applies_to:
     name: calmDecorator__applies_to
-    description: Array of unique-ids referencing nodes, relationships, flows, or other
-      architecture elements
+    description: Optional array of unique-ids referencing nodes, relationships, flows,
+      or other architecture elements. A missing or empty applies-to means the decorator
+      applies to the whole target. For a flow document target, it holds the flow unique-id
+      and the ids of the architecture elements that the flow names
     from_schema: https://w3id.org/lmodel/calm/calm_decorators
     slot_uri: calm:applies_to
     alias: applies-to
@@ -1430,9 +1474,7 @@ slots:
     domain_of:
     - CalmDecorator
     range: string
-    required: true
     multivalued: true
-    minimum_cardinality: 1
   calmDecorator__data:
     name: calmDecorator__data
     description: Free-form JSON object containing the decorator's data
@@ -1910,6 +1952,11 @@ classes:
     definition_uri: https://w3id.org/lmodel/calm/CalmRelationship
     description: A link between nodes, of one of CALM's kinds, or a choice between
       options.
+    comments:
+    - 'CALM gives a relationship no protocol: a connects relationship names, at its
+      source or destination, the interface of a node that describes the protocol.
+      A relationship is open, so a document that still sets protocol validates, and
+      nothing checks the value.'
     from_schema: https://w3id.org/lmodel/calm/calm_core
     exact_mappings:
     - calm_meta:core.json#/defs/relationship
@@ -1917,7 +1964,6 @@ classes:
     - calmRelationship__unique_id
     - calmRelationship__description
     - calmRelationship__relationship_type
-    - calmRelationship__protocol
     - calmRelationship__metadata
     - calmRelationship__controls
     attributes:
@@ -1937,10 +1983,6 @@ classes:
         range: CalmRelationshipType
         required: true
         inlined: true
-      protocol:
-        name: protocol
-        description: The protocol a connection uses.
-        range: CalmProtocol
       metadata:
         name: metadata
         description: Free-form metadata about this relationship.
@@ -2261,11 +2303,56 @@ classes:
     class_uri: calm:CalmTransition
     extra_slots:
       allowed: true
+  CalmFlowDocument:
+    name: CalmFlowDocument
+    definition_uri: https://w3id.org/lmodel/calm/CalmFlowDocument
+    description: A flow in a document of its own, apart from its architecture
+    from_schema: https://w3id.org/lmodel/calm/calm_flow
+    exact_mappings:
+    - calm_meta:flow.json#/defs/flow-document
+    is_a: CalmFlow
+    slots:
+    - calmFlow__unique_id
+    - calmFlow__name
+    - calmFlow__description
+    - calmFlow__requirement_url
+    - calmFlow__transitions
+    - calmFlow__controls
+    - calmFlow__metadata
+    - calmFlowDocument__flow_document_schema
+    - calmFlowDocument__flow_document_id
+    - calmFlowDocument__architecture_url
+    attributes:
+      flow_document_schema:
+        name: flow_document_schema
+        description: URI of the schema that this flow document conforms to
+        aliases:
+        - $schema
+      flow_document_id:
+        name: flow_document_id
+        description: URI that identifies this flow document
+        aliases:
+        - $id
+      architecture_url:
+        name: architecture_url
+        description: URL or path of the architecture whose relationships the transitions
+          name. A URL with a version resolves to that version; a URL with no version
+          resolves to the latest version
+        comments:
+        - CALM also refuses an empty value, which LinkML cannot state, so an empty
+          one is accepted here.
+        alias: architecture-url
+    class_uri: calm:CalmFlowDocument
   CalmTimeline:
     name: CalmTimeline
     definition_uri: https://w3id.org/lmodel/calm/CalmTimeline
     description: A timeline document, listing the moments of an architecture and naming
       the current one.
+    comments:
+    - CALM also requires that once any moment names a predecessor, exactly one moment
+      names none, the root of the tree. LinkML cannot count the members of a list
+      that meet a condition, so that is not checked here; parity/probes.yaml shows
+      what it lets through.
     from_schema: https://w3id.org/lmodel/calm/calm_timeline
     exact_mappings:
     - calm_meta:timeline.json
@@ -2297,7 +2384,8 @@ classes:
     name: CalmNodeMoment
     definition_uri: https://w3id.org/lmodel/calm/CalmNodeMoment
     description: 'A moment of a timeline: a node of type moment, with no interfaces,
-      whose details point to the architecture of that moment.'
+      whose details point to the architecture of that moment. In a timeline that branches,
+      it names the moment it follows.'
     comments:
     - The three conditions on inherited slots are class rules, not slot_usage, because
       gen-shacl refuses equals_string on a slot that also has any_of.
@@ -2316,6 +2404,9 @@ classes:
     - calmNode__metadata
     - calmNodeMoment__valid_from
     - calmNodeMoment__adrs
+    - calmNodeMoment__predecessor
+    - calmNodeMoment__decision_status
+    - calmNodeMoment__decision_reason
     attributes:
       valid_from:
         name: valid_from
@@ -2328,6 +2419,29 @@ classes:
           documents that provide context or decisions related to why the architecture
           changed.
         multivalued: true
+      predecessor:
+        name: predecessor
+        description: The unique-id of the moment that this moment follows. Moments
+          that have the same predecessor are alternative futures. If one moment in
+          a timeline has a predecessor, all moments except one root moment must have
+          one, and the moments make a tree. If no moment has a predecessor, the order
+          of the moments array is the order of the timeline.
+      decision_status:
+        name: decision_status
+        description: 'The decision state of a future moment. proposed: under consideration.
+          chosen: the alternative selected at a branch. rejected: an alternative considered
+          at a branch and not selected. A decision that changes before it is in effect
+          is removed in a new version of the timeline. A moment that was in effect
+          and was then replaced keeps its place in the history, and the moment that
+          replaced it follows it. A moment on the path from the root to current-moment
+          has no decision-status, or chosen if it was one of several alternatives.'
+        alias: decision-status
+        range: CalmDecisionStatus
+      decision_reason:
+        name: decision_reason
+        description: Why this moment has its decision-status, for example why it was
+          rejected. For the full decision record, link an ADR in adrs.
+        alias: decision-reason
     class_uri: calm:CalmNodeMoment
     extra_slots:
       allowed: true
@@ -2347,8 +2461,8 @@ classes:
   CalmDecorator:
     name: CalmDecorator
     definition_uri: https://w3id.org/lmodel/calm/CalmDecorator
-    description: Supplementary information about elements of one or more architectures,
-      kept apart from the architectures themselves.
+    description: Supplementary information about one or more architectures or flow
+      documents, or about elements of them, kept apart from the documents themselves.
     from_schema: https://w3id.org/lmodel/calm/calm_decorators
     exact_mappings:
     - calm_meta:decorators.json#/defs/decorator
@@ -2381,9 +2495,9 @@ classes:
         required: true
       target_type:
         name: target_type
-        description: Optional array of the types of CALM document that this decorator
-          can target. The only type is architecture, because applies-to holds the
-          unique-ids of architecture elements.
+        description: 'Optional array of the types of CALM document that this decorator
+          can target: architecture, or flow for a flow document that names its architecture
+          in architecture-url.'
         list_elements_unique: true
         alias: target-type
         range: CalmDecoratorTargetType
@@ -2392,7 +2506,7 @@ classes:
       target_architectures:
         name: target_architectures
         description: Array of file paths or URLs referencing the CALM architectures
-          this decorator targets
+          or flow documents this decorator targets
         aliases:
         - target
         required: true
@@ -2400,12 +2514,13 @@ classes:
         minimum_cardinality: 1
       applies_to:
         name: applies_to
-        description: Array of unique-ids referencing nodes, relationships, flows,
-          or other architecture elements
+        description: Optional array of unique-ids referencing nodes, relationships,
+          flows, or other architecture elements. A missing or empty applies-to means
+          the decorator applies to the whole target. For a flow document target, it
+          holds the flow unique-id and the ids of the architecture elements that the
+          flow names
         alias: applies-to
-        required: true
         multivalued: true
-        minimum_cardinality: 1
       data:
         name: data
         description: Free-form JSON object containing the decorator's data
@@ -2428,6 +2543,9 @@ classes:
     name: CalmEvidenceDocument
     definition_uri: https://w3id.org/lmodel/calm/CalmEvidenceDocument
     description: An evidence document, which holds one piece of evidence for a control.
+    deprecated: CALM deprecates evidence documents and plans to remove them in 2.0.
+      A decorator that follows CALM's control evaluation standard records the result
+      of a control check instead.
     from_schema: https://w3id.org/lmodel/calm/calm_evidence
     exact_mappings:
     - calm_meta:evidence.json
@@ -2592,6 +2710,6 @@ classes:
     class_uri: calm:CalmRateUnit
 metamodel_version: 1.12.0
 source_file: calm.yaml
-source_file_date: '2026-11-06T08:23:02'
-source_file_size: 3943
+source_file_date: '2026-12-14T23:40:48'
+source_file_size: 4003
 

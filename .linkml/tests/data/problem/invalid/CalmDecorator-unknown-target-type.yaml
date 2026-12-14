@@ -1,4 +1,4 @@
-# A decorator targets architectures only.
+# A decorator targets architectures or flow documents only.
 unique-id: deploy-1
 type: deployment
 target-type:
