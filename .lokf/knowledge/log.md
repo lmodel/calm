@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-15
+
+* **Added**: Scorecard (scorecard.yml), a workflow this project added that no concept covered.
+* **Changed**: the scrape map now lists `.github/workflows/scorecard.yml` among this project's workflow sources.
+* **Changed**: the librarian workflow no longer pins the skill version itself; `.lokf/pyproject.toml` now holds the pin, and the weekly knowledge-sync workflow moves it forward.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

@@ -24,6 +24,7 @@ sources:
   - resource: .github/workflows/lint-and-docs.yaml
   - resource: .github/workflows/upstream-watch.yaml
   - resource: .github/workflows/semantic-release.yml
+  - resource: .github/workflows/scorecard.yml
   - resource: .github/workflows/knowledge-librarian.yaml
   - resource: .github/workflows/knowledge-registrar.yaml
   - resource: .github/workflows/knowledge-release.yaml
@@ -328,7 +329,7 @@ exclusions:
     reason: The template's placeholder README for the source folder.
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:55:50Z"
+  at: "2026-12-15T21:40:48Z"
 status: draft
 ---
 

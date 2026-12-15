@@ -14,8 +14,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T20:27:22Z"
-  revision: ebc3ad962ccfabb0ed9a8bb1753974ea69ba7894
+  revision: "ebc3ad962ccfabb0ed9a8bb1753974ea69ba7894"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-15T21:40:48Z"
 ---
 
 # Upstream watch (upstream-watch.yaml)
