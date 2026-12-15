@@ -17,6 +17,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-06T20:27:22Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-15T22:02:30Z"
 ---
 
 # Pinned copy of calm-schema v1.3

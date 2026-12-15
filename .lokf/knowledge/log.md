@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-15
+
+* **Changed**: CONTRIBUTING.md's checklist now asks for the pre-commit hooks before opening a pull request, not `just lint`; `just test` stays.
+* **Changed**: the skill version now lives in `.lokf/pyproject.toml`'s `ktl==` pin, moved weekly by `knowledge-sync.yaml`; the workflow itself names no version.
+* **Changed**: Security policy now names, by `references`, the eight workflows SECURITY.md's 'What executes here' table lists.
+* **Changed**: added `.github/workflows/scorecard.yml`, a new FINOS workflow, to the paths left out on purpose.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.
