@@ -2,9 +2,9 @@
 type: Dataset
 id: https://w3id.org/lmodel/calm/knowledge/datasets/upstream-copy
 genre: reference
-title: Pinned copy of calm-schema v1.3
-description: calm-schema's files at the tag v1.3, unchanged under `.linkml/upstream/calm-schema/v1.3/`, each pinned by its git object hash in `scripts/upstream_pins.tsv`.
-resource: .linkml/upstream/calm-schema/v1.3
+title: Pinned copy of calm-schema v1.4
+description: calm-schema's files at the tag v1.4, unchanged under `.linkml/upstream/calm-schema/v1.4/`, each pinned by its git object hash in `scripts/upstream_pins.tsv`.
+resource: .linkml/upstream/calm-schema/v1.4
 isPartOf:
   - https://w3id.org/lmodel/calm/knowledge/references/calm-schema
 sources:
@@ -15,11 +15,11 @@ sources:
     title: the docstring
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T20:27:22Z"
+  at: "2026-12-15T00:14:52Z"
 status: draft
 ---
 
-# Pinned copy of calm-schema v1.3
+# Pinned copy of calm-schema v1.4
 
 The copy holds the eleven schema files, the release's licence, notice and changelog, and the deployment decorator standard with its examples.[^upstream_pins.tsv] `tests/test_upstream.py` holds every file to its hash.[^test_upstream.py]
 
