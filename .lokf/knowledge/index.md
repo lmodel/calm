@@ -4,7 +4,7 @@ okf_version: "0.2"
 base_iri: https://w3id.org/lmodel/calm/knowledge/
 context: https://w3id.org/lokf/context.jsonld
 title: calm Knowledge Bundle
-description: FINOS CALM 1.3 (LinkML)
+description: FINOS CALM 1.4 (LinkML)
 license: https://creativecommons.org/licenses/by/4.0/
 publisher:
   type: Person
