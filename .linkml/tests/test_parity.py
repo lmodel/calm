@@ -1,4 +1,4 @@
-"""Holds the JSON Schema files the model gives to the files CALM 1.3 publishes.
+"""Holds the JSON Schema files the model gives to the files CALM 1.4 publishes.
 
 tests/calm_parity.py says what each tier compares. meta/ holds the generated files, and a
 test holds it to what scripts/calm_meta.py writes now.
@@ -94,7 +94,7 @@ def test_the_corpus_is_found():
     assert targets == {
         "core.json",
         "timeline.json",
-        "flow.json#/defs/flow",
+        "flow.json",
         "control-requirement.json",
         parity.DECORATOR,
     }
@@ -180,9 +180,10 @@ def test_every_description_calm_gives_is_kept_word_for_word():
         assert not changed, name
 
 
-def test_calm_refuses_its_own_cron_examples():
-    """A fault of CALM 1.3, recorded so a fixed release shows: the pattern allows
-    no asterisk, and each example has one."""
-    cron = parity.published()["units.json"]["defs"]["cron-expression"]
-    assert cron["examples"]
-    assert not any(re.search(cron["pattern"], e) for e in cron["examples"])
+def test_each_set_accepts_calms_cron_examples():
+    """Each example CALM gives of a cron expression matches its pattern, in both
+    sets."""
+    for files in (parity.published(), parity.generated()):
+        cron = files["units.json"]["defs"]["cron-expression"]
+        assert cron["examples"]
+        assert all(re.search(cron["pattern"], e) for e in cron["examples"])

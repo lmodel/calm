@@ -1,0 +1,13 @@
+# A decorator on a flow document; applies-to names the flow and what it crosses.
+unique-id: place-order-latency
+type: performance
+target-type:
+  - flow
+target:
+  - place-order.flow.json
+applies-to:
+  - place-order
+  - customer-uses-gateway
+  - gateway-to-orders
+data:
+  p99-ms: 250

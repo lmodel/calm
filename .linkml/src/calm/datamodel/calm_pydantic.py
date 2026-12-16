@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "1.3"
+version = "1.4"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -67,24 +67,25 @@ class LinkMLMeta(RootModel):
 
 
 linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_commit',
-                                         'value': '47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d'},
+                                         'value': '100187620ff1c874d865f75b5a0422b70ddf69a4'},
                      'upstream_license': {'tag': 'upstream_license',
                                           'value': 'Apache-2.0'},
                      'upstream_release_date': {'tag': 'upstream_release_date',
-                                               'value': '2026-10-24'},
-                     'upstream_tag': {'tag': 'upstream_tag', 'value': 'v1.3'}},
+                                               'value': '2026-12-12'},
+                     'upstream_tag': {'tag': 'upstream_tag', 'value': 'v1.4'}},
      'comments': ["A slot whose name differs from CALM's key carries the key as "
                   'its alias, such as unique_id for unique-id. '
                   "scripts/calm_meta.py writes CALM's files with the aliases as "
                   'keys, which plain gen-json-schema does only with '
                   '--preserve-names.',
-                  "Six slots list CALM's key under aliases instead, so that only "
+                  "Eight slots list CALM's key under aliases instead, so that only "
                   "CALM's files carry it. Five are source_end, destination_end, "
                   'target_architectures, unit_of_time and decorator_type, because '
                   'LOKF defines source, target, unit and type with other meanings, '
                   "and a composite's JSON-LD context gives each key one IRI. The "
-                  'sixth, decorator_schema, holds $schema, which gen-python would '
-                  "make an attribute's name.",
+                  'other three, decorator_schema, flow_document_schema and '
+                  'flow_document_id, hold $schema and $id, which gen-python would '
+                  "make attributes' names.",
                   'A reference to a node, relationship or moment is its unique-id, '
                   'a string, as CALM gives it. No slot is an identifier: '
                   "gen-python in linkml 1.12.1 names an identifier's type from its "
@@ -95,7 +96,7 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
                   'renders them; the build copies them from upstream/.'],
      'default_prefix': 'calm',
      'default_range': 'string',
-     'description': 'A LinkML model of CALM 1.3, the Common Architecture Language '
+     'description': 'A LinkML model of CALM 1.4, the Common Architecture Language '
                     "Model of FINOS's Architecture as Code project. Each module "
                     "renders one file of the CALM Meta Schema and keeps CALM's "
                     "keys, so a CALM document validates here unchanged, and CALM's "
@@ -117,7 +118,7 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
      'prefixes': {'calm': {'prefix_prefix': 'calm',
                            'prefix_reference': 'https://w3id.org/lmodel/calm/'},
                   'calm_meta': {'prefix_prefix': 'calm_meta',
-                                'prefix_reference': 'https://calm.finos.org/release/1.3/meta/'},
+                                'prefix_reference': 'https://calm.finos.org/release/1.4/meta/'},
                   'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'},
                   'schema': {'prefix_prefix': 'schema',
@@ -125,63 +126,9 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
      'see_also': ['https://lmodel.github.io/calm',
                   'https://calm.finos.org/',
                   'https://github.com/finos/calm-schema'],
-     'source': 'https://github.com/finos/calm-schema/tree/47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d/schema',
+     'source': 'https://github.com/finos/calm-schema/tree/100187620ff1c874d865f75b5a0422b70ddf69a4/schema',
      'source_file': 'src/calm/schema/calm.yaml',
      'title': 'FINOS CALM'} )
-
-class CalmProtocol(str, Enum):
-    """
-    The protocol a relationship uses.
-    """
-    HTTP = "HTTP"
-    """
-    Hypertext Transfer Protocol.
-    """
-    HTTPS = "HTTPS"
-    """
-    HTTP over TLS.
-    """
-    FTP = "FTP"
-    """
-    File Transfer Protocol.
-    """
-    SFTP = "SFTP"
-    """
-    SSH File Transfer Protocol.
-    """
-    JDBC = "JDBC"
-    """
-    Java Database Connectivity.
-    """
-    WebSocket = "WebSocket"
-    """
-    The WebSocket protocol.
-    """
-    SocketIO = "SocketIO"
-    """
-    The Socket.IO protocol.
-    """
-    LDAP = "LDAP"
-    """
-    Lightweight Directory Access Protocol.
-    """
-    AMQP = "AMQP"
-    """
-    Advanced Message Queuing Protocol.
-    """
-    TLS = "TLS"
-    """
-    Transport Layer Security.
-    """
-    mTLS = "mTLS"
-    """
-    TLS in which both ends present a certificate.
-    """
-    TCP = "TCP"
-    """
-    Transmission Control Protocol.
-    """
-
 
 class CalmNodeTypeDefinition(str, Enum):
     """
@@ -239,6 +186,24 @@ class CalmTransitionDirection(str, Enum):
     """
 
 
+class CalmDecisionStatus(str, Enum):
+    """
+    Where the decision on one of a timeline's possible futures stands.
+    """
+    proposed = "proposed"
+    """
+    Still open, with no decision taken.
+    """
+    chosen = "chosen"
+    """
+    Taken over the other futures that branch from the same moment.
+    """
+    rejected = "rejected"
+    """
+    Weighed against the other futures from that moment, and not taken.
+    """
+
+
 class CalmDecoratorTargetType(str, Enum):
     """
     The kinds of CALM document a decorator can target.
@@ -246,6 +211,10 @@ class CalmDecoratorTargetType(str, Enum):
     architecture = "architecture"
     """
     An architecture document.
+    """
+    flow = "flow"
+    """
+    A flow document, which names the architecture its flow crosses.
     """
 
 
@@ -523,7 +492,12 @@ class CalmRelationship(ConfiguredBaseModel):
     """
     A link between nodes, of one of CALM's kinds, or a choice between options.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['calm_meta:core.json#/defs/relationship'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['CALM gives a relationship no protocol: a connects relationship '
+                      'names, at its source or destination, the interface of a node '
+                      'that describes the protocol. A relationship is open, so a '
+                      'document that still sets protocol validates, and nothing checks '
+                      'the value.'],
+         'exact_mappings': ['calm_meta:core.json#/defs/relationship'],
          'extra_slots': {'allowed': True},
          'from_schema': 'https://w3id.org/lmodel/calm/calm_core'})
 
@@ -543,7 +517,6 @@ class CalmRelationship(ConfiguredBaseModel):
                        'CalmControlRequirement'],
          'slot_uri': 'schema:description'} })
     relationship_type: CalmRelationshipType = Field(default=..., alias="relationship-type", description="""The kind of the relationship and the nodes it links.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmRelationship']} })
-    protocol: Optional[CalmProtocol] = Field(default=None, description="""The protocol a connection uses.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmRelationship']} })
     metadata: Optional[Any] = Field(default=None, description="""Free-form metadata about this relationship.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNode',
                        'CalmRelationship',
                        'CalmFlow',
@@ -728,11 +701,59 @@ class CalmTransition(ConfiguredBaseModel):
     direction: Optional[CalmTransitionDirection] = Field(default=CalmTransitionDirection("source-to-destination"), description="""Which way along the relationship the step goes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmTransition'], 'ifabsent': 'string(source-to-destination)'} })
 
 
+class CalmFlowDocument(CalmFlow):
+    """
+    A flow in a document of its own, apart from its architecture
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['calm_meta:flow.json#/defs/flow-document'],
+         'from_schema': 'https://w3id.org/lmodel/calm/calm_flow'})
+
+    flow_document_schema: Optional[str] = Field(default=None, description="""URI of the schema that this flow document conforms to""", json_schema_extra = { "linkml_meta": {'aliases': ['$schema'], 'domain_of': ['CalmFlowDocument']} })
+    flow_document_id: Optional[str] = Field(default=None, description="""URI that identifies this flow document""", json_schema_extra = { "linkml_meta": {'aliases': ['$id'], 'domain_of': ['CalmFlowDocument']} })
+    architecture_url: Optional[str] = Field(default=None, alias="architecture-url", description="""URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version""", json_schema_extra = { "linkml_meta": {'comments': ['CALM also refuses an empty value, which LinkML cannot state, so '
+                      'an empty one is accepted here.'],
+         'domain_of': ['CalmFlowDocument']} })
+    unique_id: str = Field(default=..., alias="unique-id", description="""Unique identifier for the flow""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmInterfaceDefinition',
+                       'CalmInterfaceType',
+                       'CalmNode',
+                       'CalmRelationship',
+                       'CalmFlow',
+                       'CalmDecorator',
+                       'CalmEvidence']} })
+    name: str = Field(default=..., description="""Descriptive name for the business flow""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNode', 'CalmFlow', 'CalmControlRequirement'],
+         'slot_uri': 'schema:name'} })
+    description: str = Field(default=..., description="""Detailed description of the flow's purpose""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmControl',
+                       'CalmNode',
+                       'CalmRelationship',
+                       'CalmDecision',
+                       'CalmFlow',
+                       'CalmTransition',
+                       'CalmControlRequirement'],
+         'slot_uri': 'schema:description'} })
+    requirement_url: Optional[str] = Field(default=None, alias="requirement-url", description="""Link to a detailed requirement document""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmControlDetail', 'CalmFlow']} })
+    transitions: list[CalmTransition] = Field(default=..., description="""The steps of the flow, each across one relationship.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CalmFlow']} })
+    controls: Optional[CalmControls] = Field(default=None, description="""The controls that apply to this flow.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNode',
+                       'CalmRelationship',
+                       'CalmDecision',
+                       'CalmFlow',
+                       'CalmArchitecture']} })
+    metadata: Optional[Any] = Field(default=None, description="""Free-form metadata about this flow.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNode',
+                       'CalmRelationship',
+                       'CalmFlow',
+                       'CalmTimeline',
+                       'CalmArchitecture']} })
+
+
 class CalmTimeline(ConfiguredBaseModel):
     """
     A timeline document, listing the moments of an architecture and naming the current one.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['calm_meta:timeline.json'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['CALM also requires that once any moment names a predecessor, '
+                      'exactly one moment names none, the root of the tree. LinkML '
+                      'cannot count the members of a list that meet a condition, so '
+                      'that is not checked here; parity/probes.yaml shows what it lets '
+                      'through.'],
+         'exact_mappings': ['calm_meta:timeline.json'],
          'extra_slots': {'allowed': True},
          'from_schema': 'https://w3id.org/lmodel/calm/calm_timeline'})
 
@@ -747,7 +768,7 @@ class CalmTimeline(ConfiguredBaseModel):
 
 class CalmNodeMoment(CalmNode):
     """
-    A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment.
+    A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'all_of': [{'slot_conditions': {'node_type': {'equals_string': 'moment',
                                                        'name': 'node_type'}}},
@@ -764,6 +785,9 @@ class CalmNodeMoment(CalmNode):
 
     valid_from: Optional[date] = Field(default=None, alias="valid-from", description="""The date when this architecture moment came into effect.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNodeMoment']} })
     adrs: Optional[list[str]] = Field(default=None, description="""External links to ADRs (Architecture Decision Records) or similar documents that provide context or decisions related to why the architecture changed.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNodeMoment', 'CalmArchitecture']} })
+    predecessor: Optional[str] = Field(default=None, description="""The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNodeMoment']} })
+    decision_status: Optional[CalmDecisionStatus] = Field(default=None, alias="decision-status", description="""The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNodeMoment']} })
+    decision_reason: Optional[str] = Field(default=None, alias="decision-reason", description="""Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmNodeMoment']} })
     unique_id: str = Field(default=..., alias="unique-id", description="""The node's identifier, unique within the architecture.""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmInterfaceDefinition',
                        'CalmInterfaceType',
                        'CalmNode',
@@ -801,7 +825,7 @@ class CalmNodeMoment(CalmNode):
 
 class CalmDecorator(ConfiguredBaseModel):
     """
-    Supplementary information about elements of one or more architectures, kept apart from the architectures themselves.
+    Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['calm_meta:decorators.json#/defs/decorator'],
          'from_schema': 'https://w3id.org/lmodel/calm/calm_decorators'})
@@ -815,9 +839,9 @@ class CalmDecorator(ConfiguredBaseModel):
                        'CalmDecorator',
                        'CalmEvidence']} })
     decorator_type: str = Field(default=..., description="""Type of decorator - a free-form string identifying the decorator category""", json_schema_extra = { "linkml_meta": {'aliases': ['type'], 'domain_of': ['CalmDecorator']} })
-    target_type: Optional[list[CalmDecoratorTargetType]] = Field(default=None, alias="target-type", description="""Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CalmDecorator'], 'list_elements_unique': True} })
-    target_architectures: list[str] = Field(default=..., description="""Array of file paths or URLs referencing the CALM architectures this decorator targets""", min_length=1, json_schema_extra = { "linkml_meta": {'aliases': ['target'], 'domain_of': ['CalmDecorator']} })
-    applies_to: list[str] = Field(default=..., alias="applies-to", description="""Array of unique-ids referencing nodes, relationships, flows, or other architecture elements""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CalmDecorator']} })
+    target_type: Optional[list[CalmDecoratorTargetType]] = Field(default=None, alias="target-type", description="""Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['CalmDecorator'], 'list_elements_unique': True} })
+    target_architectures: list[str] = Field(default=..., description="""Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets""", min_length=1, json_schema_extra = { "linkml_meta": {'aliases': ['target'], 'domain_of': ['CalmDecorator']} })
+    applies_to: Optional[list[str]] = Field(default=None, alias="applies-to", description="""Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmDecorator']} })
     data: CalmDecoratorData = Field(default=..., description="""Free-form JSON object containing the decorator's data""", json_schema_extra = { "linkml_meta": {'domain_of': ['CalmDecorator']} })
 
 
@@ -837,7 +861,10 @@ class CalmEvidenceDocument(ConfiguredBaseModel):
     """
     An evidence document, which holds one piece of evidence for a control.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['calm_meta:evidence.json'],
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'deprecated': 'CALM deprecates evidence documents and plans to remove them in '
+                       "2.0. A decorator that follows CALM's control evaluation "
+                       'standard records the result of a control check instead.',
+         'exact_mappings': ['calm_meta:evidence.json'],
          'extra_slots': {'allowed': True},
          'from_schema': 'https://w3id.org/lmodel/calm/calm_evidence'})
 
@@ -974,6 +1001,7 @@ CalmComposedOfType.model_rebuild()
 CalmDecision.model_rebuild()
 CalmFlow.model_rebuild()
 CalmTransition.model_rebuild()
+CalmFlowDocument.model_rebuild()
 CalmTimeline.model_rebuild()
 CalmNodeMoment.model_rebuild()
 CalmDecorator.model_rebuild()

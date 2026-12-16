@@ -27,10 +27,10 @@ from referencing.jsonschema import DRAFT202012
 
 ROOT = Path(__file__).resolve().parent.parent
 TREE = ROOT.parent
-PUBLISHED = ROOT / "upstream" / "calm-schema" / "v1.3" / "schema"
+PUBLISHED = ROOT / "upstream" / "calm-schema" / "v1.4" / "schema"
 GENERATED = ROOT / "meta"
 PARITY = ROOT / "parity"
-META_BASE = "https://calm.finos.org/release/1.3/meta/"
+META_BASE = "https://calm.finos.org/release/1.4/meta/"
 RELEASE_PREFIX = "https://calm.finos.org/release/"
 
 # Where a document's $schema sends it: the file it names, and the pointer in that
@@ -40,7 +40,7 @@ TARGETS = {
     "core.json": "core.json",
     "calm-timeline.json": "timeline.json",
     "timeline.json": "timeline.json",
-    "flow.json": "flow.json#/defs/flow",
+    "flow.json": "flow.json",
     "control-requirement.json": "control-requirement.json",
     "evidence.json": "evidence.json",
 }
@@ -151,13 +151,14 @@ def resolves(files: dict[str, dict], pointer: str) -> bool:
 
 
 def _target_of(obj: dict) -> str | None:
-    """The 1.3 definition a document is read against, from its $schema.
+    """The pinned release's definition a document is read against, from its $schema.
 
-    A document of an earlier release (FINOS's tree holds 1.0-rc1 to 1.2 documents
-    beside 1.3's) is read against 1.3's files on purpose: the tests compare the two
-    sets' verdicts on it, not its verdict with its own release, so a document 1.3
-    refuses still tests that both sets refuse it. A pattern document names
-    calm.json as its $schema and is read as an architecture, as docs/about.md says.
+    A document of an earlier release (FINOS's tree holds 1.0-rc1 to 1.3 documents) is
+    read against the pinned release's files on purpose: the tests compare the two
+    sets' verdicts on it, not its verdict with its own release, so a document the
+    pinned release refuses still tests that both sets refuse it. A pattern document
+    names calm.json as its $schema and is read as an architecture, as docs/about.md
+    says, and a flow document names flow.json, whose root is flow-document.
     """
     schema = obj.get("$schema")
     if not isinstance(schema, str) or not schema.startswith("https://calm.finos.org/"):
@@ -221,6 +222,10 @@ def _nodes(doc):
     return _items(doc, "nodes") + _items(doc, "moments")
 
 
+def _moments(doc):
+    return _items(doc, "moments")
+
+
 def _relationships(doc):
     return [
         r
@@ -261,17 +266,17 @@ MUTATIONS = (
         lambda o: o.pop("relationship-type"),
     ),
     (
-        "relationship with a misspelt protocol",
-        _relationships,
-        lambda o: o.update(protocol="HTTPX"),
-    ),
-    (
         "relationship of two kinds",
         _relationships,
         lambda o: o["relationship-type"].update(
             interacts={"actor": "a", "nodes": ["b"]},
             connects={"source": {"node": "a"}, "destination": {"node": "b"}},
         ),
+    ),
+    (
+        "moment with an unknown decision-status",
+        _moments,
+        lambda o: o.update({"decision-status": "withdrawn"}),
     ),
     ("flow with an extra key", _flows, lambda o: o.update(x=1)),
     ("flow with no transitions", _flows, lambda o: o.update(transitions=[])),

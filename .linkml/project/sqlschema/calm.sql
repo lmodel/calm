@@ -46,7 +46,6 @@
 --     * Slot: id
 --     * Slot: unique-id Description: The relationship's identifier, unique within the architecture.
 --     * Slot: description Description: What the relationship is for.
---     * Slot: protocol Description: The protocol a connection uses.
 --     * Slot: CalmArchitecture_id Description: Autocreated FK slot
 --     * Slot: relationship-type_id Description: The kind of the relationship and the nodes it links.
 --     * Slot: metadata_id Description: Free-form metadata about this relationship.
@@ -92,13 +91,28 @@
 --     * Slot: description Description: Functional summary of what is happening in the transition
 --     * Slot: direction Description: Which way along the relationship the step goes.
 --     * Slot: CalmFlow_id Description: Autocreated FK slot
+--     * Slot: CalmFlowDocument_id Description: Autocreated FK slot
+-- # Class: CalmFlowDocument Description: A flow in a document of its own, apart from its architecture
+--     * Slot: id
+--     * Slot: flow_document_schema Description: URI of the schema that this flow document conforms to
+--     * Slot: flow_document_id Description: URI that identifies this flow document
+--     * Slot: architecture-url Description: URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version
+--     * Slot: unique-id Description: Unique identifier for the flow
+--     * Slot: name Description: Descriptive name for the business flow
+--     * Slot: description Description: Detailed description of the flow's purpose
+--     * Slot: requirement-url Description: Link to a detailed requirement document
+--     * Slot: controls_id Description: The controls that apply to this flow.
+--     * Slot: metadata_id Description: Free-form metadata about this flow.
 -- # Class: CalmTimeline Description: A timeline document, listing the moments of an architecture and naming the current one.
 --     * Slot: id
 --     * Slot: current-moment Description: The unique-id of the current architecture moment within the timeline.
 --     * Slot: metadata_id Description: Free-form metadata about this timeline.
--- # Class: CalmNodeMoment Description: A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment.
+-- # Class: CalmNodeMoment Description: A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows.
 --     * Slot: id
 --     * Slot: valid-from Description: The date when this architecture moment came into effect.
+--     * Slot: predecessor Description: The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline.
+--     * Slot: decision-status Description: The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives.
+--     * Slot: decision-reason Description: Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs.
 --     * Slot: unique-id Description: The node's identifier, unique within the architecture.
 --     * Slot: node-type Description: What kind of node this is, one of CALM's built-in types or any other name.
 --     * Slot: name Description: The node's name.
@@ -107,7 +121,7 @@
 --     * Slot: details_id Description: Where a more detailed architecture of this node is, and the pattern it must follow.
 --     * Slot: controls_id Description: The controls that apply to this node.
 --     * Slot: metadata_id Description: Free-form metadata about this node.
--- # Class: CalmDecorator Description: Supplementary information about elements of one or more architectures, kept apart from the architectures themselves.
+-- # Class: CalmDecorator Description: Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves.
 --     * Slot: id
 --     * Slot: decorator_schema Description: URI of the schema that this decorator conforms to, for example a decorator standard
 --     * Slot: unique-id Description: Unique identifier for this decorator
@@ -170,13 +184,13 @@
 --     * Slot: interfaces Description: The interfaces the node exposes.
 -- # Class: CalmDecorator_target-type
 --     * Slot: CalmDecorator_id Description: Autocreated FK slot
---     * Slot: target-type Description: Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements.
+--     * Slot: target-type Description: Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url.
 -- # Class: CalmDecorator_target_architectures
 --     * Slot: CalmDecorator_id Description: Autocreated FK slot
---     * Slot: target_architectures Description: Array of file paths or URLs referencing the CALM architectures this decorator targets
+--     * Slot: target_architectures Description: Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets
 -- # Class: CalmDecorator_applies-to
 --     * Slot: CalmDecorator_id Description: Autocreated FK slot
---     * Slot: applies-to Description: Array of unique-ids referencing nodes, relationships, flows, or other architecture elements
+--     * Slot: applies-to Description: Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names
 -- # Class: CalmEvidence_evidence-paths
 --     * Slot: CalmEvidence_id Description: Autocreated FK slot
 --     * Slot: evidence-paths Description: Paths to the evidence relating to a specific control
@@ -336,6 +350,23 @@ CREATE TABLE "CalmConnectsType" (
 );
 CREATE INDEX "ix_CalmConnectsType_id" ON "CalmConnectsType" (id);
 
+CREATE TABLE "CalmFlowDocument" (
+	id INTEGER NOT NULL,
+	flow_document_schema TEXT,
+	flow_document_id TEXT,
+	"architecture-url" TEXT,
+	"unique-id" TEXT NOT NULL,
+	name TEXT NOT NULL,
+	description TEXT NOT NULL,
+	"requirement-url" TEXT,
+	controls_id INTEGER,
+	metadata_id INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(controls_id) REFERENCES "CalmControls" (id),
+	FOREIGN KEY(metadata_id) REFERENCES "CalmMetadata" (id)
+);
+CREATE INDEX "ix_CalmFlowDocument_id" ON "CalmFlowDocument" (id);
+
 CREATE TABLE "CalmTimeline" (
 	id INTEGER NOT NULL,
 	"current-moment" TEXT,
@@ -460,6 +491,9 @@ CREATE INDEX "ix_CalmFlow_id" ON "CalmFlow" (id);
 CREATE TABLE "CalmNodeMoment" (
 	id INTEGER NOT NULL,
 	"valid-from" DATE,
+	predecessor TEXT,
+	"decision-status" VARCHAR(8),
+	"decision-reason" TEXT,
 	"unique-id" TEXT NOT NULL,
 	"node-type" TEXT NOT NULL,
 	name TEXT NOT NULL,
@@ -505,7 +539,7 @@ CREATE INDEX "ix_CalmDecorator_target_architectures_target_architectures" ON "Ca
 
 CREATE TABLE "CalmDecorator_applies-to" (
 	"CalmDecorator_id" INTEGER,
-	"applies-to" TEXT NOT NULL,
+	"applies-to" TEXT,
 	PRIMARY KEY ("CalmDecorator_id", "applies-to"),
 	FOREIGN KEY("CalmDecorator_id") REFERENCES "CalmDecorator" (id)
 );
@@ -516,7 +550,6 @@ CREATE TABLE "CalmRelationship" (
 	id INTEGER NOT NULL,
 	"unique-id" TEXT NOT NULL,
 	description TEXT,
-	protocol VARCHAR(9),
 	"CalmArchitecture_id" INTEGER,
 	"relationship-type_id" INTEGER NOT NULL,
 	metadata_id INTEGER,
@@ -545,8 +578,10 @@ CREATE TABLE "CalmTransition" (
 	description TEXT NOT NULL,
 	direction VARCHAR(21),
 	"CalmFlow_id" INTEGER,
+	"CalmFlowDocument_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("CalmFlow_id") REFERENCES "CalmFlow" (id)
+	FOREIGN KEY("CalmFlow_id") REFERENCES "CalmFlow" (id),
+	FOREIGN KEY("CalmFlowDocument_id") REFERENCES "CalmFlowDocument" (id)
 );
 CREATE INDEX "ix_CalmTransition_id" ON "CalmTransition" (id);
 

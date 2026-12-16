@@ -11,7 +11,7 @@ A LinkML schema of CALM, the Common Architecture Language Model, in a fork of FI
 | `.linkml/src/calm/schema/` | The LinkML schema, one module per file of CALM's. Edit it. |
 | `.linkml/meta/` | CALM's eleven JSON Schema files, which `.linkml/scripts/calm_meta.py` writes from the schema. |
 | `.linkml/src/calm/datamodel/`, `.linkml/project/`, `.linkml/docs/schema/` | Other artefacts generated from the schema. |
-| `.linkml/upstream/` | calm-schema's v1.3 files, unchanged, which the tests compare against. |
+| `.linkml/upstream/` | calm-schema's v1.4 files, unchanged, which the tests compare against. |
 | `.linkml/parity/` | The differences from CALM's files that the tests allow, each with its reason. |
 | `.linkml/scripts/check_upstream_release.py` | The weekly comparison with calm-schema and FINOS's main. |
 | `.lokf/knowledge/` | This repository's knowledge bundle. |

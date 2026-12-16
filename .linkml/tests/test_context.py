@@ -31,9 +31,9 @@ EXAMPLE = (
     / "CalmArchitecture-order-system.yaml"
 )
 
-# Keys of CALM's files that are not CALM data: JSON Schema's own keyword on a
-# document, and the keyword core.json misplaces inside properties.
-NOT_DATA = {"$schema", "additionalProperties"}
+# Keys of CALM's files that are not CALM data: JSON Schema's own keywords on a
+# document.
+NOT_DATA = {"$schema", "$id"}
 
 
 @lru_cache(maxsize=1)
@@ -70,7 +70,7 @@ def test_each_term_is_its_slots_iri_and_nothing_else_is_a_term():
     for cls in sv.all_classes():
         for slot in sv.class_induced_slots(cls):
             key = slot.alias or (slot.aliases[0] if slot.aliases else slot.name)
-            if key != "$schema":
+            if key not in NOT_DATA:
                 expected[key] = sv.get_uri(slot, expand=False)
     assert {k: v["@id"] for k, v in terms().items()} == expected
 
