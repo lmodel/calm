@@ -10,7 +10,6 @@ references:
   - https://w3id.org/lmodel/calm/knowledge/calm/calm-cli
   - https://w3id.org/lmodel/calm/knowledge/calm/calm-hub
 unique_id: cli-to-hub
-protocol: HTTPS
 relationship_type:
   connects:
     source_end:
@@ -25,8 +24,8 @@ sources:
     title: relationship cli-to-hub
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T08:08:58Z"
-  revision: d95a3bbe6ff777d89d63481ca96a508e9575f7d8
+  at: "2026-12-15T00:14:52Z"
+  revision: "d95a3bbe6ff777d89d63481ca96a508e9575f7d8"
 status: draft
 ---
 

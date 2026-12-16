@@ -89,10 +89,10 @@ def test_every_pin_is_at_the_pinned_commit(watch):
 
 def test_a_new_release_tag_is_reported_and_quoted(watch, capsys):
     answers = _answers(watch)
-    answers["/calm-schema/tags?per_page=100"].append({"name": "v1.4 `@x`"})
+    answers["/calm-schema/tags?per_page=100"].append({"name": "v1.5 `@x`"})
     code, report = _run(watch, answers, capsys)
     assert code == 1
-    assert "calm-schema has 1 new release tags:** `v1.4 '@x'`" in report
+    assert "calm-schema has 1 new release tags:** `v1.5 '@x'`" in report
 
 
 @pytest.mark.parametrize("tag", ["standard-c4-v1.2", "standard-deployment-v1.1"])
@@ -120,17 +120,18 @@ def test_a_release_candidate_beside_a_standards_tag_fails_the_check(watch, capsy
 
 def test_a_moved_tag_is_reported(watch, capsys):
     answers = _answers(watch)
-    answers["/calm-schema/git/ref/tags/v1.3"] = {
+    tag = watch.EDITION["tag"]
+    answers[f"/calm-schema/git/ref/tags/{_q(tag)}"] = {
         "object": {"type": "commit", "sha": "abc123"}
     }
     code, report = _run(watch, answers, capsys)
     assert code == 1
-    assert "The tag v1.3 of calm-schema moved to `abc123`" in report
+    assert f"The tag {tag} of calm-schema moved to `abc123`" in report
 
 
 def test_a_tag_behind_two_tag_objects_is_followed(watch, capsys):
     answers = _answers(watch)
-    answers["/calm-schema/git/ref/tags/v1.3"] = {
+    answers[f"/calm-schema/git/ref/tags/{_q(watch.EDITION['tag'])}"] = {
         "object": {"type": "tag", "sha": "outer"}
     }
     answers["/calm-schema/git/tags/outer"] = {"object": {"type": "tag", "sha": "inner"}}

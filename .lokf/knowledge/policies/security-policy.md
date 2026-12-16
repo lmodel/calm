@@ -10,9 +10,18 @@ sources:
     resource: .github/SECURITY.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T20:27:22Z"
-  revision: ebc3ad962ccfabb0ed9a8bb1753974ea69ba7894
+  at: "2026-12-15T22:02:30Z"
+  revision: "ebc3ad962ccfabb0ed9a8bb1753974ea69ba7894"
 status: draft
+references:
+  - https://w3id.org/lmodel/calm/knowledge/workflows/main
+  - https://w3id.org/lmodel/calm/knowledge/workflows/lint-and-docs
+  - https://w3id.org/lmodel/calm/knowledge/workflows/knowledge-registrar
+  - https://w3id.org/lmodel/calm/knowledge/workflows/semantic-release
+  - https://w3id.org/lmodel/calm/knowledge/workflows/knowledge-website
+  - https://w3id.org/lmodel/calm/knowledge/workflows/upstream-watch
+  - https://w3id.org/lmodel/calm/knowledge/workflows/knowledge-librarian
+  - https://w3id.org/lmodel/calm/knowledge/workflows/knowledge-release
 ---
 
 # Security policy

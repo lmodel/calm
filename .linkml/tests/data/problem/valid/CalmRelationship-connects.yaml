@@ -1,4 +1,4 @@
-# A connection over HTTPS.
+# A connection from the gateway to one interface of the order service.
 unique-id: gateway-to-orders
 relationship-type:
   connects:
@@ -8,4 +8,3 @@ relationship-type:
       node: order-service
       interfaces:
         - order-api
-protocol: HTTPS

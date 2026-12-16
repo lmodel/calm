@@ -5,14 +5,14 @@
 # ///
 """Check FINOS's repositories against the CALM edition the schema renders.
 
-The schema renders CALM 1.3, the files under schema/ in finos/calm-schema at the tag
-v1.3. upstream/ holds those files unchanged, with the release's licence, notice,
+The schema renders CALM 1.4, the files under schema/ in finos/calm-schema at the tag
+v1.4. upstream/ holds those files unchanged, with the release's licence, notice,
 changelog and deployment decorator standard, and scripts/upstream_pins.tsv names each
 file's repository, commit, path and git object hash. The rest of this repository is
 FINOS's architecture-as-code tree, merged at FINOS_COMMIT. These can change without any
 change here:
 
-- calm-schema tags a release, such as 1.4;
+- calm-schema tags a release, such as 1.5;
 - the pinned tag moves, or a pinned file changes or goes;
 - the licence on either repository's default branch changes.
 
@@ -57,11 +57,11 @@ MAX_BYTES = 5_000_000
 # these pins equal. Move them together, with upstream/ and scripts/upstream_pins.tsv, for
 # another edition.
 EDITION = {
-    "label": "CALM 1.3",
-    "version": "1.3",
+    "label": "CALM 1.4",
+    "version": "1.4",
     "repository": "calm-schema",
-    "tag": "v1.3",
-    "commit": "47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d",
+    "tag": "v1.4",
+    "commit": "100187620ff1c874d865f75b5a0422b70ddf69a4",
 }
 
 # FINOS's tree, merged into this repository at this commit of its default branch.
@@ -82,6 +82,7 @@ KNOWN_TAGS = {
     "v1.1",
     "v1.2",
     "v1.3",
+    "v1.4",
 }
 
 # How calm-schema tags a release of the schema: v1.3, as its README says, or a candidate

@@ -1,34 +1,4 @@
 /**
-* The protocol a relationship uses.
-*/
-export enum CalmProtocol {
-    
-    /** Hypertext Transfer Protocol. */
-    HTTP = "HTTP",
-    /** HTTP over TLS. */
-    HTTPS = "HTTPS",
-    /** File Transfer Protocol. */
-    FTP = "FTP",
-    /** SSH File Transfer Protocol. */
-    SFTP = "SFTP",
-    /** Java Database Connectivity. */
-    JDBC = "JDBC",
-    /** The WebSocket protocol. */
-    WebSocket = "WebSocket",
-    /** The Socket.IO protocol. */
-    SocketIO = "SocketIO",
-    /** Lightweight Directory Access Protocol. */
-    LDAP = "LDAP",
-    /** Advanced Message Queuing Protocol. */
-    AMQP = "AMQP",
-    /** Transport Layer Security. */
-    TLS = "TLS",
-    /** TLS in which both ends present a certificate. */
-    mTLS = "mTLS",
-    /** Transmission Control Protocol. */
-    TCP = "TCP",
-};
-/**
 * CALM's built-in node types. A node may also name a type of its own, so the build publishes this list open to any other string.
 */
 export enum CalmNodeTypeDefinition {
@@ -63,12 +33,26 @@ export enum CalmTransitionDirection {
     destination_to_source = "destination-to-source",
 };
 /**
+* Where the decision on one of a timeline's possible futures stands.
+*/
+export enum CalmDecisionStatus {
+    
+    /** Still open, with no decision taken. */
+    proposed = "proposed",
+    /** Taken over the other futures that branch from the same moment. */
+    chosen = "chosen",
+    /** Weighed against the other futures from that moment, and not taken. */
+    rejected = "rejected",
+};
+/**
 * The kinds of CALM document a decorator can target.
 */
 export enum CalmDecoratorTargetType {
     
     /** An architecture document. */
     architecture = "architecture",
+    /** A flow document, which names the architecture its flow crosses. */
+    flow = "flow",
 };
 /**
 * The units a time unit counts in.
@@ -250,8 +234,6 @@ export interface CalmRelationship {
     description?: string,
     /** The kind of the relationship and the nodes it links. */
     relationship_type: CalmRelationshipType,
-    /** The protocol a connection uses. */
-    protocol?: string,
     /** Free-form metadata about this relationship. */
     metadata?: CalmMetadata,
     /** The controls that apply to this relationship. */
@@ -379,6 +361,19 @@ export interface CalmTransition {
 
 
 /**
+ * A flow in a document of its own, apart from its architecture
+ */
+export interface CalmFlowDocument extends CalmFlow {
+    /** URI of the schema that this flow document conforms to */
+    flow_document_schema?: string,
+    /** URI that identifies this flow document */
+    flow_document_id?: string,
+    /** URL or path of the architecture whose relationships the transitions name. A URL with a version resolves to that version; a URL with no version resolves to the latest version */
+    architecture_url?: string,
+}
+
+
+/**
  * A timeline document, listing the moments of an architecture and naming the current one.
  */
 export interface CalmTimeline {
@@ -392,18 +387,24 @@ export interface CalmTimeline {
 
 
 /**
- * A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment.
+ * A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that moment. In a timeline that branches, it names the moment it follows.
  */
 export interface CalmNodeMoment extends CalmNode {
     /** The date when this architecture moment came into effect. */
     valid_from?: date,
     /** External links to ADRs (Architecture Decision Records) or similar documents that provide context or decisions related to why the architecture changed. */
     adrs?: string[],
+    /** The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline. */
+    predecessor?: string,
+    /** The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives. */
+    decision_status?: string,
+    /** Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs. */
+    decision_reason?: string,
 }
 
 
 /**
- * Supplementary information about elements of one or more architectures, kept apart from the architectures themselves.
+ * Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents themselves.
  */
 export interface CalmDecorator {
     /** URI of the schema that this decorator conforms to, for example a decorator standard */
@@ -412,12 +413,12 @@ export interface CalmDecorator {
     unique_id: string,
     /** Type of decorator - a free-form string identifying the decorator category */
     decorator_type: string,
-    /** Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements. */
+    /** Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url. */
     target_type?: string,
-    /** Array of file paths or URLs referencing the CALM architectures this decorator targets */
+    /** Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets */
     target_architectures: string[],
-    /** Array of unique-ids referencing nodes, relationships, flows, or other architecture elements */
-    applies_to: string[],
+    /** Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names */
+    applies_to?: string[],
     /** Free-form JSON object containing the decorator's data */
     data: CalmDecoratorData,
 }

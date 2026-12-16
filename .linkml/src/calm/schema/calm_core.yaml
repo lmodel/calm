@@ -4,23 +4,23 @@ name: calm_core
 title: Common Architecture Language Model (CALM) Vocab
 description: >-
   The nodes and relationships of a CALM architecture, the four kinds of relationship
-  and the decisions between options, and the protocols and metadata they carry.
-version: '1.3'
-source: https://github.com/finos/calm-schema/blob/47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d/schema/core.json
+  and the decisions between options, and the metadata they carry.
+version: '1.4'
+source: https://github.com/finos/calm-schema/blob/100187620ff1c874d865f75b5a0422b70ddf69a4/schema/core.json
 license: Apache-2.0
 see_also:
   - https://lmodel.github.io/calm
-  - https://calm.finos.org/release/1.3/meta/core.json
+  - https://calm.finos.org/release/1.4/meta/core.json
 comments:
   - >-
-    Renders the definitions of core.json of CALM 1.3, in CALM's own words wherever
+    Renders the definitions of core.json of CALM 1.4, in CALM's own words wherever
     CALM gives a title or a description. CALM gives the file no description, so the
     module's is this project's. The file's root is CalmArchitecture in the umbrella,
     calm, so that no module imports one that imports it back.
 
 prefixes:
   calm: https://w3id.org/lmodel/calm/
-  calm_meta: https://calm.finos.org/release/1.3/meta/
+  calm_meta: https://calm.finos.org/release/1.4/meta/
   linkml: https://w3id.org/linkml/
   schema: http://schema.org/
 default_prefix: calm
@@ -94,6 +94,12 @@ classes:
 
   CalmRelationship:
     description: A link between nodes, of one of CALM's kinds, or a choice between options.
+    comments:
+      - >-
+        CALM gives a relationship no protocol: a connects relationship names, at
+        its source or destination, the interface of a node that describes the
+        protocol. A relationship is open, so a document that still sets protocol
+        validates, and nothing checks the value.
     exact_mappings:
       - calm_meta:core.json#/defs/relationship
     extra_slots:
@@ -112,9 +118,6 @@ classes:
         range: CalmRelationshipType
         inlined: true
         required: true
-      protocol:
-        description: The protocol a connection uses.
-        range: CalmProtocol
       metadata:
         description: Free-form metadata about this relationship.
         range: CalmMetadata
@@ -274,36 +277,6 @@ classes:
       - calm_meta:core.json#/defs/metadata
 
 enums:
-
-  CalmProtocol:
-    description: The protocol a relationship uses.
-    exact_mappings:
-      - calm_meta:core.json#/defs/protocol
-    permissible_values:
-      HTTP:
-        description: Hypertext Transfer Protocol.
-      HTTPS:
-        description: HTTP over TLS.
-      FTP:
-        description: File Transfer Protocol.
-      SFTP:
-        description: SSH File Transfer Protocol.
-      JDBC:
-        description: Java Database Connectivity.
-      WebSocket:
-        description: The WebSocket protocol.
-      SocketIO:
-        description: The Socket.IO protocol.
-      LDAP:
-        description: Lightweight Directory Access Protocol.
-      AMQP:
-        description: Advanced Message Queuing Protocol.
-      TLS:
-        description: Transport Layer Security.
-      mTLS:
-        description: TLS in which both ends present a certificate.
-      TCP:
-        description: Transmission Control Protocol.
 
   CalmNodeTypeDefinition:
     description: >-

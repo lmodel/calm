@@ -1,0 +1,14 @@
+# A flow in a document of its own, which names the architecture its transitions cross.
+$schema: https://calm.finos.org/release/1.4/meta/flow.json
+$id: https://example.org/flows/place-order.flow.json
+architecture-url: https://example.org/order-system.architecture.json
+unique-id: place-order
+name: Place an order
+description: A customer places an order through the gateway.
+transitions:
+  - relationship-unique-id: customer-uses-gateway
+    sequence-number: 1
+    description: The customer submits the order.
+  - relationship-unique-id: gateway-to-orders
+    sequence-number: 2
+    description: The gateway forwards it.

@@ -19,7 +19,7 @@ exclude = [
   # workflow first deploys it to Pages. Drop this then.
   '^https://lmodel\.github\.io/calm',
   # CALM's meta-schema addresses, which name a definition by a pointer after '#'.
-  '^https://calm\.finos\.org/release/1\.3/meta/.*#',
+  '^https://calm\.finos\.org/release/1\.4/meta/.*#',
   # Development-only addresses printed in setup instructions.
   '^http://localhost',
   '^http://127\.0\.0\.1',

@@ -1,6 +1,6 @@
 # calm
 
-This project is a LinkML model of CALM 1.3, the Common Architecture Language Model that FINOS's Architecture as Code project publishes as the CALM Meta Schema. Each module renders one of CALM's JSON Schema files and keeps CALM's keys, so a CALM document validates here unchanged.
+This project is a LinkML model of CALM 1.4, the Common Architecture Language Model that FINOS's Architecture as Code project publishes as the CALM Meta Schema. Each module renders one of CALM's JSON Schema files and keeps CALM's keys, so a CALM document validates here unchanged.
 
 - [Schema documentation](elements/index.md), generated from the schema
 - [About](about.md): how the modules fit together, how the model differs from CALM's files and what it leaves out
@@ -17,7 +17,7 @@ from jsonschema_specifications import REGISTRY
 from referencing.jsonschema import DRAFT202012
 docs = [json.loads(p.read_text()) for p in pathlib.Path("meta").glob("*.json")]
 registry = REGISTRY.with_resources((d["$id"], DRAFT202012.create_resource(d)) for d in docs)
-schema = {"$ref": "https://calm.finos.org/release/1.3/meta/core.json"}
+schema = {"$ref": "https://calm.finos.org/release/1.4/meta/core.json"}
 document = json.load(open(sys.argv[1]))
 for error in jsonschema.Draft202012Validator(schema, registry=registry).iter_errors(document):
     print(error.json_path, error.message)
@@ -34,6 +34,6 @@ FINOS's CLI reads a folder of CALM's files through its `--schema-directory` opti
 
 - **Addresses.** Every `$id`, every definition and every pointer that one of CALM's `$ref`s names exists in `meta/`.
 - **Verdicts.** Every CALM document in FINOS's tree and calm-schema's release, each mutation of it, and each probe in `parity/probes.yaml` gets the same verdict from both, or the difference `probes.yaml` gives with its reason.
-- **Shape.** Only the six definitions in `parity/structural.yaml` differ in shape, each with its kind and reason, and every description CALM gives is kept word for word.
+- **Shape.** Only the five definitions in `parity/structural.yaml` differ in shape, each with its kind and reason, and every description CALM gives is kept word for word.
 
 `tests/test_data.py` checks an example of each class and a counter-example of each rule, under `tests/data/problem/`.

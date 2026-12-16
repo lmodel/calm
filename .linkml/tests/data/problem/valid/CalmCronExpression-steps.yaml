@@ -1,0 +1,2 @@
+# Every 15 minutes from 09:00 to 17:59, Monday to Friday: a step, ranges and asterisks.
+'*/15 9-17 * * 1-5'

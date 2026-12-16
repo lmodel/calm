@@ -1,8 +1,16 @@
 # metamodel_version: 1.12.0
-# version: 1.3
+# version: 1.4
+enum CalmDecisionStatus
+  {
+    proposed
+    chosen
+    rejected
+  }
+
 enum CalmDecoratorTargetType
   {
     architecture
+    flow
   }
 
 enum CalmNodeTypeDefinition
@@ -16,22 +24,6 @@ enum CalmNodeTypeDefinition
     ldap
     webclient
     data__HYPHEN_MINUS__asset
-  }
-
-enum CalmProtocol
-  {
-    HTTP
-    HTTPS
-    FTP
-    SFTP
-    JDBC
-    WebSocket
-    SocketIO
-    LDAP
-    AMQP
-    TLS
-    mTLS
-    TCP
   }
 
 enum CalmRateInterval
@@ -135,7 +127,7 @@ type CalmDecorator
     decoratorType: String!
     target-type: [CalmDecoratorTargetType]
     targetArchitectures: [String]!
-    applies-to: [String]!
+    applies-to: [String]
     data: CalmDecoratorData!
   }
 
@@ -170,6 +162,20 @@ type CalmFlow
     transitions: [CalmTransition]!
     controls: CalmControls
     metadata: CalmMetadata
+  }
+
+type CalmFlowDocument
+  {
+    unique-id: String!
+    name: String!
+    description: String!
+    requirement-url: String
+    transitions: [CalmTransition]!
+    controls: CalmControls
+    metadata: CalmMetadata
+    flowDocumentSchema: String
+    flowDocumentId: String
+    architecture-url: String
   }
 
 type CalmInteractsType
@@ -232,6 +238,9 @@ type CalmNodeMoment
     metadata: CalmMetadata
     valid-from: String
     adrs: [String]
+    predecessor: String
+    decision-status: CalmDecisionStatus
+    decision-reason: String
   }
 
 type CalmRateUnit
@@ -245,7 +254,6 @@ type CalmRelationship
     unique-id: String!
     description: String
     relationship-type: CalmRelationshipType!
-    protocol: CalmProtocol
     metadata: CalmMetadata
     controls: CalmControls
   }

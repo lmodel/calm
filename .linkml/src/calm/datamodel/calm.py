@@ -2,7 +2,7 @@
 # Schema: calm
 #
 # id: https://w3id.org/lmodel/calm
-# description: A LinkML model of CALM 1.3, the Common Architecture Language Model of FINOS's Architecture as Code project. Each module renders one file of the CALM Meta Schema and keeps CALM's keys, so a CALM document validates here unchanged, and CALM's JSON Schema files can be generated from the model.
+# description: A LinkML model of CALM 1.4, the Common Architecture Language Model of FINOS's Architecture as Code project. Each module renders one file of the CALM Meta Schema and keeps CALM's keys, so a CALM document validates here unchanged, and CALM's JSON Schema files can be generated from the model.
 # license: Apache-2.0
 
 import dataclasses
@@ -59,11 +59,11 @@ from linkml_runtime.linkml_model.types import Date, Decimal, Integer, String
 from linkml_runtime.utils.metamodelcore import Decimal, XSDDate
 
 metamodel_version = "1.12.0"
-version = "1.3"
+version = "1.4"
 
 # Namespaces
 CALM = CurieNamespace('calm', 'https://w3id.org/lmodel/calm/')
-CALM_META = CurieNamespace('calm_meta', 'https://calm.finos.org/release/1.3/meta/')
+CALM_META = CurieNamespace('calm_meta', 'https://calm.finos.org/release/1.4/meta/')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
 SCHEMA = CurieNamespace('schema', 'http://schema.org/')
 XSD = CurieNamespace('xsd', 'http://www.w3.org/2001/XMLSchema#')
@@ -72,7 +72,7 @@ DEFAULT_ = CALM
 
 # Types
 class CalmCronExpression(String):
-    """ A valid Unix-style cron expression. """
+    """ A Unix-style cron expression with the five time and date fields of GNU crontab: https://www.gnu.org/software/mcron/manual/html_node/Crontab-file.html """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "CalmCronExpression"
@@ -404,7 +404,6 @@ class CalmRelationship(YAMLRoot):
     unique_id: str = None
     relationship_type: Union[dict, "CalmRelationshipType"] = None
     description: Optional[str] = None
-    protocol: Optional[Union[str, "CalmProtocol"]] = None
     metadata: Optional[Union[dict, "CalmMetadata"]] = None
     controls: Optional[Union[dict, CalmControls]] = None
 
@@ -421,9 +420,6 @@ class CalmRelationship(YAMLRoot):
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
-
-        if self.protocol is not None and not isinstance(self.protocol, CalmProtocol):
-            self.protocol = CalmProtocol(self.protocol)
 
         if self.controls is not None and not isinstance(self.controls, CalmControls):
             self.controls = CalmControls()
@@ -720,6 +716,39 @@ class CalmTransition(YAMLRoot):
 
 
 @dataclass(repr=False)
+class CalmFlowDocument(CalmFlow):
+    """
+    A flow in a document of its own, apart from its architecture
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = CALM["CalmFlowDocument"]
+    class_class_curie: ClassVar[str] = "calm:CalmFlowDocument"
+    class_name: ClassVar[str] = "CalmFlowDocument"
+    class_model_uri: ClassVar[URIRef] = CALM.CalmFlowDocument
+
+    unique_id: str = None
+    name: str = None
+    description: str = None
+    transitions: Union[Union[dict, CalmTransition], list[Union[dict, CalmTransition]]] = None
+    flow_document_schema: Optional[str] = None
+    flow_document_id: Optional[str] = None
+    architecture_url: Optional[str] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self.flow_document_schema is not None and not isinstance(self.flow_document_schema, str):
+            self.flow_document_schema = str(self.flow_document_schema)
+
+        if self.flow_document_id is not None and not isinstance(self.flow_document_id, str):
+            self.flow_document_id = str(self.flow_document_id)
+
+        if self.architecture_url is not None and not isinstance(self.architecture_url, str):
+            self.architecture_url = str(self.architecture_url)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class CalmTimeline(YAMLRoot):
     """
     A timeline document, listing the moments of an architecture and naming the current one.
@@ -750,7 +779,7 @@ class CalmTimeline(YAMLRoot):
 class CalmNodeMoment(CalmNode):
     """
     A moment of a timeline: a node of type moment, with no interfaces, whose details point to the architecture of that
-    moment.
+    moment. In a timeline that branches, it names the moment it follows.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -765,6 +794,9 @@ class CalmNodeMoment(CalmNode):
     description: str = None
     valid_from: Optional[Union[str, XSDDate]] = None
     adrs: Optional[Union[str, list[str]]] = empty_list()
+    predecessor: Optional[str] = None
+    decision_status: Optional[Union[str, "CalmDecisionStatus"]] = None
+    decision_reason: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self.valid_from is not None and not isinstance(self.valid_from, XSDDate):
@@ -774,14 +806,23 @@ class CalmNodeMoment(CalmNode):
             self.adrs = [self.adrs] if self.adrs is not None else []
         self.adrs = [v if isinstance(v, str) else str(v) for v in self.adrs]
 
+        if self.predecessor is not None and not isinstance(self.predecessor, str):
+            self.predecessor = str(self.predecessor)
+
+        if self.decision_status is not None and not isinstance(self.decision_status, CalmDecisionStatus):
+            self.decision_status = CalmDecisionStatus(self.decision_status)
+
+        if self.decision_reason is not None and not isinstance(self.decision_reason, str):
+            self.decision_reason = str(self.decision_reason)
+
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class CalmDecorator(YAMLRoot):
     """
-    Supplementary information about elements of one or more architectures, kept apart from the architectures
-    themselves.
+    Supplementary information about one or more architectures or flow documents, or about elements of them, kept apart
+    from the documents themselves.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -793,10 +834,10 @@ class CalmDecorator(YAMLRoot):
     unique_id: str = None
     decorator_type: str = None
     target_architectures: Union[str, list[str]] = None
-    applies_to: Union[str, list[str]] = None
     data: Union[dict, "CalmDecoratorData"] = None
     decorator_schema: Optional[str] = None
     target_type: Optional[Union[Union[str, "CalmDecoratorTargetType"], list[Union[str, "CalmDecoratorTargetType"]]]] = empty_list()
+    applies_to: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.unique_id):
@@ -815,12 +856,6 @@ class CalmDecorator(YAMLRoot):
             self.target_architectures = [self.target_architectures] if self.target_architectures is not None else []
         self.target_architectures = [v if isinstance(v, str) else str(v) for v in self.target_architectures]
 
-        if self._is_empty(self.applies_to):
-            self.MissingRequiredField("applies_to")
-        if not isinstance(self.applies_to, list):
-            self.applies_to = [self.applies_to] if self.applies_to is not None else []
-        self.applies_to = [v if isinstance(v, str) else str(v) for v in self.applies_to]
-
         if self._is_empty(self.data):
             self.MissingRequiredField("data")
         if not isinstance(self.data, CalmDecoratorData):
@@ -832,6 +867,10 @@ class CalmDecorator(YAMLRoot):
         if not isinstance(self.target_type, list):
             self.target_type = [self.target_type] if self.target_type is not None else []
         self.target_type = [v if isinstance(v, CalmDecoratorTargetType) else CalmDecoratorTargetType(v) for v in self.target_type]
+
+        if not isinstance(self.applies_to, list):
+            self.applies_to = [self.applies_to] if self.applies_to is not None else []
+        self.applies_to = [v if isinstance(v, str) else str(v) for v in self.applies_to]
 
         super().__post_init__(**kwargs)
 
@@ -1001,52 +1040,6 @@ class CalmRateUnit(YAMLRoot):
 
 
 # Enumerations
-class CalmProtocol(EnumDefinitionImpl):
-    """
-    The protocol a relationship uses.
-    """
-    HTTP = PermissibleValue(
-        text="HTTP",
-        description="Hypertext Transfer Protocol.")
-    HTTPS = PermissibleValue(
-        text="HTTPS",
-        description="HTTP over TLS.")
-    FTP = PermissibleValue(
-        text="FTP",
-        description="File Transfer Protocol.")
-    SFTP = PermissibleValue(
-        text="SFTP",
-        description="SSH File Transfer Protocol.")
-    JDBC = PermissibleValue(
-        text="JDBC",
-        description="Java Database Connectivity.")
-    WebSocket = PermissibleValue(
-        text="WebSocket",
-        description="The WebSocket protocol.")
-    SocketIO = PermissibleValue(
-        text="SocketIO",
-        description="The Socket.IO protocol.")
-    LDAP = PermissibleValue(
-        text="LDAP",
-        description="Lightweight Directory Access Protocol.")
-    AMQP = PermissibleValue(
-        text="AMQP",
-        description="Advanced Message Queuing Protocol.")
-    TLS = PermissibleValue(
-        text="TLS",
-        description="Transport Layer Security.")
-    mTLS = PermissibleValue(
-        text="mTLS",
-        description="TLS in which both ends present a certificate.")
-    TCP = PermissibleValue(
-        text="TCP",
-        description="Transmission Control Protocol.")
-
-    _defn = EnumDefinition(
-        name="CalmProtocol",
-        description="The protocol a relationship uses.",
-    )
-
 class CalmNodeTypeDefinition(EnumDefinitionImpl):
     """
     CALM's built-in node types. A node may also name a type of its own, so the build publishes this list open to any
@@ -1112,6 +1105,25 @@ class CalmTransitionDirection(EnumDefinitionImpl):
                 title="destination to source",
                 description="From the relationship's destination back to its source."))
 
+class CalmDecisionStatus(EnumDefinitionImpl):
+    """
+    Where the decision on one of a timeline's possible futures stands.
+    """
+    proposed = PermissibleValue(
+        text="proposed",
+        description="Still open, with no decision taken.")
+    chosen = PermissibleValue(
+        text="chosen",
+        description="Taken over the other futures that branch from the same moment.")
+    rejected = PermissibleValue(
+        text="rejected",
+        description="Weighed against the other futures from that moment, and not taken.")
+
+    _defn = EnumDefinition(
+        name="CalmDecisionStatus",
+        description="Where the decision on one of a timeline's possible futures stands.",
+    )
+
 class CalmDecoratorTargetType(EnumDefinitionImpl):
     """
     The kinds of CALM document a decorator can target.
@@ -1119,6 +1131,9 @@ class CalmDecoratorTargetType(EnumDefinitionImpl):
     architecture = PermissibleValue(
         text="architecture",
         description="An architecture document.")
+    flow = PermissibleValue(
+        text="flow",
+        description="A flow document, which names the architecture its flow crosses.")
 
     _defn = EnumDefinition(
         name="CalmDecoratorTargetType",
@@ -1305,9 +1320,6 @@ slots.calmRelationship__description = Slot(uri=SCHEMA.description, name="calmRel
 slots.calmRelationship__relationship_type = Slot(uri=CALM.relationship_type, name="calmRelationship__relationship_type", curie=CALM.curie('relationship_type'),
                    model_uri=CALM.calmRelationship__relationship_type, domain=None, range=Union[dict, CalmRelationshipType])
 
-slots.calmRelationship__protocol = Slot(uri=CALM.protocol, name="calmRelationship__protocol", curie=CALM.curie('protocol'),
-                   model_uri=CALM.calmRelationship__protocol, domain=None, range=Optional[Union[str, "CalmProtocol"]])
-
 slots.calmRelationship__metadata = Slot(uri=CALM.metadata, name="calmRelationship__metadata", curie=CALM.curie('metadata'),
                    model_uri=CALM.calmRelationship__metadata, domain=None, range=Optional[Union[dict, CalmMetadata]])
 
@@ -1398,6 +1410,15 @@ slots.calmTransition__description = Slot(uri=SCHEMA.description, name="calmTrans
 slots.calmTransition__direction = Slot(uri=CALM.direction, name="calmTransition__direction", curie=CALM.curie('direction'),
                    model_uri=CALM.calmTransition__direction, domain=None, range=Optional[Union[str, "CalmTransitionDirection"]])
 
+slots.calmFlowDocument__flow_document_schema = Slot(uri=CALM.flow_document_schema, name="calmFlowDocument__flow_document_schema", curie=CALM.curie('flow_document_schema'),
+                   model_uri=CALM.calmFlowDocument__flow_document_schema, domain=None, range=Optional[str])
+
+slots.calmFlowDocument__flow_document_id = Slot(uri=CALM.flow_document_id, name="calmFlowDocument__flow_document_id", curie=CALM.curie('flow_document_id'),
+                   model_uri=CALM.calmFlowDocument__flow_document_id, domain=None, range=Optional[str])
+
+slots.calmFlowDocument__architecture_url = Slot(uri=CALM.architecture_url, name="calmFlowDocument__architecture_url", curie=CALM.curie('architecture_url'),
+                   model_uri=CALM.calmFlowDocument__architecture_url, domain=None, range=Optional[str])
+
 slots.calmTimeline__current_moment = Slot(uri=CALM.current_moment, name="calmTimeline__current_moment", curie=CALM.curie('current_moment'),
                    model_uri=CALM.calmTimeline__current_moment, domain=None, range=Optional[str])
 
@@ -1412,6 +1433,15 @@ slots.calmNodeMoment__valid_from = Slot(uri=CALM.valid_from, name="calmNodeMomen
 
 slots.calmNodeMoment__adrs = Slot(uri=CALM.adrs, name="calmNodeMoment__adrs", curie=CALM.curie('adrs'),
                    model_uri=CALM.calmNodeMoment__adrs, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.calmNodeMoment__predecessor = Slot(uri=CALM.predecessor, name="calmNodeMoment__predecessor", curie=CALM.curie('predecessor'),
+                   model_uri=CALM.calmNodeMoment__predecessor, domain=None, range=Optional[str])
+
+slots.calmNodeMoment__decision_status = Slot(uri=CALM.decision_status, name="calmNodeMoment__decision_status", curie=CALM.curie('decision_status'),
+                   model_uri=CALM.calmNodeMoment__decision_status, domain=None, range=Optional[Union[str, "CalmDecisionStatus"]])
+
+slots.calmNodeMoment__decision_reason = Slot(uri=CALM.decision_reason, name="calmNodeMoment__decision_reason", curie=CALM.curie('decision_reason'),
+                   model_uri=CALM.calmNodeMoment__decision_reason, domain=None, range=Optional[str])
 
 slots.calmDecorator__decorator_schema = Slot(uri=CALM.decorator_schema, name="calmDecorator__decorator_schema", curie=CALM.curie('decorator_schema'),
                    model_uri=CALM.calmDecorator__decorator_schema, domain=None, range=Optional[str])
@@ -1429,7 +1459,7 @@ slots.calmDecorator__target_architectures = Slot(uri=CALM.target_architectures, 
                    model_uri=CALM.calmDecorator__target_architectures, domain=None, range=Union[str, list[str]])
 
 slots.calmDecorator__applies_to = Slot(uri=CALM.applies_to, name="calmDecorator__applies_to", curie=CALM.curie('applies_to'),
-                   model_uri=CALM.calmDecorator__applies_to, domain=None, range=Union[str, list[str]])
+                   model_uri=CALM.calmDecorator__applies_to, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.calmDecorator__data = Slot(uri=CALM.data, name="calmDecorator__data", curie=CALM.curie('data'),
                    model_uri=CALM.calmDecorator__data, domain=None, range=Union[dict, CalmDecoratorData])

@@ -1,0 +1,10 @@
+# A future weighed where the timeline branches, and not taken.
+unique-id: re-platform
+node-type: moment
+name: Re-platform
+description: The order service on another platform.
+predecessor: go-live
+decision-status: rejected
+decision-reason: The move costs more than it saves.
+details:
+  detailed-architecture: https://example.org/re-platform.json
