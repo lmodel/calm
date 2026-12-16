@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-16
+
 ### Fixed
 
 - **The upstream watch fails only on a calm-schema release tag; a standard's tag, such as `standard-c4-v1.0`, is reported for information.**
