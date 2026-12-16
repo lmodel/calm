@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 
 - **`CalmFlowDocument`, CALM's flow in a document of its own, and a moment's `predecessor`, `decision-status` and `decision-reason`, with which a timeline branches.**
