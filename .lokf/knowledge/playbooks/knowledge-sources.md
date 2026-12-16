@@ -310,6 +310,8 @@ exclusions:
     reason: "FINOS's tree: FINOS's own tools, docs and project files, which FINOS's documentation describes. This bundle covers the schema project beside them."
   - resource: .github/workflows/s3-video-sync.yml
     reason: "FINOS's tree: FINOS's own tools, docs and project files, which FINOS's documentation describes. This bundle covers the schema project beside them."
+  - resource: .github/workflows/scorecard.yml
+    reason: "FINOS's tree: FINOS's own tools, docs and project files, which FINOS's documentation describes. This bundle covers the schema project beside them."
   - resource: .github/workflows/semgrep-ci.yml
     reason: "FINOS's tree: FINOS's own tools, docs and project files, which FINOS's documentation describes. This bundle covers the schema project beside them."
   - resource: .github/workflows/validate-lockfile.yml
@@ -328,7 +330,7 @@ exclusions:
     reason: The template's placeholder README for the source folder.
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:55:50Z"
+  at: "2026-12-15T22:02:30Z"
 status: draft
 ---
 

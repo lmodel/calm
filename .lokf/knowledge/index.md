@@ -63,7 +63,7 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for calm. Every Markdown
 
 # Playbooks
 
-* [Regenerate and test after a schema change](playbooks/regenerate-and-test.md) - The steps after an edit to the schema: lint, regenerate the project, CALM's files, the docs and the adapt copy, then run the tests from `.linkml/`.
+* [Regenerate and test after a schema change](playbooks/regenerate-and-test.md) - The steps after an edit to the schema: regenerate the project, CALM's files, the docs and the adapt copy, commit the output, then run the pre-commit hooks and the tests, from `.linkml/`.
 * [Take a new release of CALM or FINOS's tree](playbooks/take-a-new-calm-release.md) - What to do when the weekly watch reports a calm-schema release or a move of FINOS's main: refresh `.linkml/upstream/` and the pins, or merge FINOS's tree and rewrite its list.
 * [Release the schema](playbooks/release.md) - How a release is cut: typed commits, an `## [Unreleased]` changelog section, semantic-release from the `v0.0.0` baseline on the merge of FINOS's tree, and the knowledge release's assets.
 * [Knowledge sources map](playbooks/knowledge-sources.md) - The librarian's scrape map: every repository location this bundle derives concepts from, how to re-check each, and the tracked paths left out with their reasons. FINOS's other files are its tools and stay outside the map.
@@ -80,7 +80,7 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for calm. Every Markdown
 * [Lint and docs (lint-and-docs.yaml)](workflows/lint-and-docs.md) - Static checks of this project's files, never FINOS's: ShellCheck, actionlint on the project's workflows, word budgets, markdownlint, lychee and codespell.
 * [Upstream watch (upstream-watch.yaml)](workflows/upstream-watch.md) - The weekly check that `.linkml/scripts/check_upstream_release.py` runs against calm-schema and FINOS's main; a failing check opens or updates an issue.
 * [Semantic release (semantic-release.yml)](workflows/semantic-release.md) - The release workflow: it previews each pull request's release and, on a push to main, promotes the changelog, tags and publishes the release behind the `release` Environment.
-* [Knowledge librarian (knowledge-librarian.yaml)](workflows/knowledge-librarian.md) - The scheduled run of the ktl-librarian skill, from the KTL v0.61.0 templates; inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is true.
+* [Knowledge librarian (knowledge-librarian.yaml)](workflows/knowledge-librarian.md) - The scheduled run of the ktl-librarian skill, installed at the version `.lokf/pyproject.toml` pins; inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is true.
 * [Knowledge registrar (knowledge-registrar.yaml)](workflows/knowledge-registrar.md) - The gate on every pull request that touches `.lokf/`: validation, reference checks, the conventions and the provenance of each person's confirmation.
 * [Knowledge release (knowledge-release.yaml)](workflows/knowledge-release.md) - The workflow that attaches the adapt copy, the bundle and the Copilot skill to a release, when dispatched or once `KNOWLEDGE_RELEASE_ENABLED` is true.
 * [Knowledge sync (knowledge-sync.yaml)](workflows/knowledge-sync.md) - The weekly check that keeps the KTL copies and the skills pin at the newest KTL release, by a pull request.

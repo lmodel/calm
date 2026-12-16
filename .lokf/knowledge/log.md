@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+* **Changed**: CONTRIBUTING.md's checklist now asks for the pre-commit hooks before opening a pull request, not `just lint`; `just test` stays.
+* **Changed**: the skill version now lives in `.lokf/pyproject.toml`'s `ktl==` pin, moved weekly by `knowledge-sync.yaml`; the workflow itself names no version.
+* **Changed**: Security policy now names, by `references`, the eight workflows SECURITY.md's 'What executes here' table lists.
+* **Changed**: added `.github/workflows/scorecard.yml`, a new FINOS workflow, to the paths left out on purpose.
 * **Changed**: Access Control (CR-001) cites `control-requirement.json` in the calm-schema v1.4 copy, which gives the same example.
 * **Changed**: Pinned copy of calm-schema v1.4 names the tag v1.4 and the folder the copy moved to, `.linkml/upstream/calm-schema/v1.4/`.
 * **Changed**: Decorator (CALM) says that `applies-to` is optional and that `target-type` accepts `flow`, quoted from `decorators.json` in the calm-schema v1.4 copy; its description names flow documents, as `CalmDecorator` does.
