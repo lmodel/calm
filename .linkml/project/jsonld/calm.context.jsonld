@@ -2,7 +2,7 @@
    "@context": {
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "calm": "https://w3id.org/lmodel/calm/",
-      "calm_meta": "https://calm.finos.org/release/1.3/meta/",
+      "calm_meta": "https://calm.finos.org/release/1.4/meta/",
       "linkml": "https://w3id.org/linkml/",
       "schema": "http://schema.org/",
       "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -103,6 +103,15 @@
          "@type": "@id",
          "@id": "transitions"
       },
+      "architecture_url": {
+         "@id": "architecture_url"
+      },
+      "flow_document_id": {
+         "@id": "flow_document_id"
+      },
+      "flow_document_schema": {
+         "@id": "flow_document_schema"
+      },
       "actor": {
          "@id": "actor"
       },
@@ -128,6 +137,20 @@
       "node": {
          "@id": "node"
       },
+      "decision_reason": {
+         "@id": "decision_reason"
+      },
+      "decision_status": {
+         "@context": {
+            "text": "skos:notation",
+            "description": "skos:prefLabel",
+            "meaning": "@id"
+         },
+         "@id": "decision_status"
+      },
+      "predecessor": {
+         "@id": "predecessor"
+      },
       "valid_from": {
          "@type": "xsd:date",
          "@id": "valid_from"
@@ -143,14 +166,6 @@
       "rate": {
          "@type": "xsd:decimal",
          "@id": "rate"
-      },
-      "protocol": {
-         "@context": {
-            "text": "skos:notation",
-            "description": "skos:prefLabel",
-            "meaning": "@id"
-         },
-         "@id": "protocol"
       },
       "relationship_type": {
          "@type": "@id",
@@ -254,6 +269,9 @@
       },
       "CalmFlow": {
          "@id": "CalmFlow"
+      },
+      "CalmFlowDocument": {
+         "@id": "CalmFlowDocument"
       },
       "CalmInteractsType": {
          "@id": "CalmInteractsType"

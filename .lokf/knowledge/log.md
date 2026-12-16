@@ -6,6 +6,13 @@
 * **Changed**: the skill version now lives in `.lokf/pyproject.toml`'s `ktl==` pin, moved weekly by `knowledge-sync.yaml`; the workflow itself names no version.
 * **Changed**: Security policy now names, by `references`, the eight workflows SECURITY.md's 'What executes here' table lists.
 * **Changed**: added `.github/workflows/scorecard.yml`, a new FINOS workflow, to the paths left out on purpose.
+* **Changed**: Access Control (CR-001) cites `control-requirement.json` in the calm-schema v1.4 copy, which gives the same example.
+* **Changed**: Pinned copy of calm-schema v1.4 names the tag v1.4 and the folder the copy moved to, `.linkml/upstream/calm-schema/v1.4/`.
+* **Changed**: Decorator (CALM) says that `applies-to` is optional and that `target-type` accepts `flow`, quoted from `decorators.json` in the calm-schema v1.4 copy; its description names flow documents, as `CalmDecorator` does.
+* **Changed**: CALM Meta Schema (finos/calm-schema) names release 1.4 and the commit of the tag v1.4, quoted from `.linkml/NOTICE`.
+* **Changed**: The CALM LinkML schema models CALM 1.4, as the header of `calm.yaml` says.
+* **Changed**: CALM, the glossary term, says that this schema models release 1.4, as `.linkml/README.md` does.
+* **Changed**: CLI to CALM Hub no longer carries `protocol`, which CALM 1.4 removed from relationships and the adapt copy's `CalmRelationship` no longer declares. The body still says HTTPS, as `calm-3.json` does.
 
 ## 2026-11-15
 

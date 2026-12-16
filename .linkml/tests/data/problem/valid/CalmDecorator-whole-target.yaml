@@ -1,4 +1,4 @@
-# A decorator applies to at least one element.
+# A decorator with an empty applies-to applies to its whole target.
 unique-id: deploy-1
 type: deployment
 target:

@@ -3,7 +3,7 @@ type: GlossaryTerm
 id: https://w3id.org/lmodel/calm/knowledge/glossary/calm
 genre: reference
 title: CALM
-description: "The Common Architecture Language Model: FINOS's JSON Schema vocabulary for describing a software architecture as data, which this schema models at release 1.3."
+description: "The Common Architecture Language Model: FINOS's JSON Schema vocabulary for describing a software architecture as data, which this schema models at release 1.4."
 resource: .linkml/README.md
 definedBy:
   - https://w3id.org/lmodel/calm/knowledge/references/calm-schema
@@ -13,7 +13,8 @@ sources:
     title: What it models
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T20:27:22Z"
+  at: "2026-12-15T00:14:52Z"
+  revision: "sha256:830d04b621efdb5484c0806f6632ed1260b1b857b12fb40dc14e60f299235752"
 status: draft
 ---
 

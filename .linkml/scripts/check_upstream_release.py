@@ -5,20 +5,21 @@
 # ///
 """Check FINOS's repositories against the CALM edition the schema renders.
 
-The schema renders CALM 1.3, the files under schema/ in finos/calm-schema at the tag
-v1.3. upstream/ holds those files unchanged, with the release's licence, notice,
+The schema renders CALM 1.4, the files under schema/ in finos/calm-schema at the tag
+v1.4. upstream/ holds those files unchanged, with the release's licence, notice,
 changelog and deployment decorator standard, and scripts/upstream_pins.tsv names each
 file's repository, commit, path and git object hash. The rest of this repository is
 FINOS's architecture-as-code tree, merged at FINOS_COMMIT. These can change without any
 change here:
 
-- calm-schema gains a tag, such as a 1.4 release or a new standard;
+- calm-schema tags a release, such as 1.5;
 - the pinned tag moves, or a pinned file changes or goes;
 - the licence on either repository's default branch changes.
 
-Each of these fails the check. Two more are reported for information only: the schema
-files on calm-schema's default branch differ from the release's, and architecture-as-code's
-default branch has moved past the merged commit, so a merge of FINOS's tree is due.
+Each of these fails the check. Three more are reported for information only: calm-schema
+gains a tag outside its release series, such as a standard's; the schema files on
+calm-schema's default branch differ from the release's; and architecture-as-code's default
+branch has moved past the merged commit, so a merge of FINOS's tree is due.
 
 The script reads only GitHub's API and compares git object hashes, so it downloads no
 file. It prints a Markdown report and exits 1 on any failing check, or when a check could
@@ -35,6 +36,7 @@ import argparse
 import http.client
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -55,20 +57,23 @@ MAX_BYTES = 5_000_000
 # these pins equal. Move them together, with upstream/ and scripts/upstream_pins.tsv, for
 # another edition.
 EDITION = {
-    "label": "CALM 1.3",
-    "version": "1.3",
+    "label": "CALM 1.4",
+    "version": "1.4",
     "repository": "calm-schema",
-    "tag": "v1.3",
-    "commit": "47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d",
+    "tag": "v1.4",
+    "commit": "100187620ff1c874d865f75b5a0422b70ddf69a4",
 }
 
 # FINOS's tree, merged into this repository at this commit of its default branch.
 FINOS_REPOSITORY = "architecture-as-code"
 FINOS_COMMIT = "45a9df67baa9ccd2865053028c76c580bea4a9ee"
 
-# Every tag calm-schema held when the pin was set. A tag outside this list is news.
+# Every tag calm-schema held when the pin was set, and the standards' tags read since. A
+# new tag of the release series fails the check, and any other is reported for information.
 KNOWN_TAGS = {
     "draft-2025-03",
+    "standard-c4-v1.0",
+    "standard-c4-v1.1",
     "standard-control-evaluation-v1.0",
     "standard-deployment-v1.0",
     "v1.0",
@@ -77,7 +82,13 @@ KNOWN_TAGS = {
     "v1.1",
     "v1.2",
     "v1.3",
+    "v1.4",
 }
+
+# How calm-schema tags a release of the schema: v1.3, as its README says, or a candidate
+# such as v1.0-rc1. Its other tags version something else, such as standard-c4-v1.0, one
+# of CALM's standards, which the schema leaves out (docs/about.md).
+RELEASE_TAG = re.compile(r"v\d")
 
 # The licence file at each repository's root, with its hash when the pins were set. The
 # default branch is read from the API.
@@ -175,7 +186,8 @@ def _default_branch(repository: str) -> str:
 
 
 def check_tags() -> tuple[list[str], bool]:
-    """Report any tag calm-schema has gained since the pin was set."""
+    """Report any tag calm-schema has gained since the pin was set. A release fails the
+    check, and any other tag is reported for information."""
     repository = EDITION["repository"]
     entries = _get(f"/{repository}/tags?per_page=100")
     if len(entries) >= 100:
@@ -183,12 +195,24 @@ def check_tags() -> tuple[list[str], bool]:
     new = sorted({entry["name"] for entry in entries} - KNOWN_TAGS)
     if not new:
         return [f"- {repository} has no new tag."], False
-    shown = ", ".join(_code(tag) for tag in new[:10])
-    return [
-        f"- **{repository} has {len(new)} new tags:** {shown}. Read what changed, "
-        "decide whether the schema moves to it, and move upstream/, the pins and the "
-        "schema header together."
-    ], True
+    releases = [tag for tag in new if RELEASE_TAG.match(tag)]
+    others = [tag for tag in new if tag not in releases]
+    lines = []
+    if releases:
+        shown = ", ".join(_code(tag) for tag in releases[:10])
+        lines.append(
+            f"- **{repository} has {len(releases)} new release tags:** {shown}. Read what "
+            "changed, decide whether the schema moves to it, and move upstream/, the pins "
+            "and the schema header together."
+        )
+    if others:
+        shown = ", ".join(_code(tag) for tag in others[:10])
+        lines.append(
+            f"- For information, {repository} has {len(others)} new tags outside its "
+            f"release series: {shown}. The schema follows only releases; list a tag in "
+            "KNOWN_TAGS once read."
+        )
+    return lines, bool(releases)
 
 
 def check_pinned_tag() -> tuple[list[str], bool]:
@@ -262,7 +286,7 @@ def check_default_branches() -> tuple[list[str], bool]:
         shown = ", ".join(_code(path) for path in moved)
         lines.append(
             f"- For information, {repository}'s default branch has schema files that "
-            f"differ from {EDITION['tag']}'s: {shown}. They are unreleased."
+            f"differ from {EDITION['tag']}'s: {shown}."
         )
     else:
         lines.append(

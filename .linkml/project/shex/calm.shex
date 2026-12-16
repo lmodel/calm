@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 1.3
+# version: 1.4
 BASE <https://w3id.org/lmodel/calm/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -127,9 +127,10 @@ linkml:Sparqlpath xsd:string
     (  $<CalmDecorator_tes> (  <decorator_schema> @linkml:String ? ;
           <unique_id> @linkml:String ;
           <decorator_type> @linkml:String ;
-          <target_type> [ <https://w3id.org/lmodel/calm/CalmDecoratorTargetType#architecture> ] * ;
+          <target_type> [ <https://w3id.org/lmodel/calm/CalmDecoratorTargetType#architecture>
+             <https://w3id.org/lmodel/calm/CalmDecoratorTargetType#flow> ] * ;
           <target_architectures> @linkml:String + ;
-          <applies_to> @linkml:String + ;
+          <applies_to> @linkml:String * ;
           <data> @<CalmDecoratorData>
        ) ;
        rdf:type [ <CalmDecorator> ] ?
@@ -165,16 +166,29 @@ linkml:Sparqlpath xsd:string
     )
 }
 
-<CalmFlow> CLOSED {
-    (  $<CalmFlow_tes> (  <unique_id> @linkml:String ;
-          schema1:name @linkml:String ;
-          schema1:description @linkml:String ;
-          <requirement_url> @linkml:String ? ;
-          <transitions> @<CalmTransition> + ;
-          <controls> @<CalmControls> ? ;
-          <metadata> @<CalmMetadata> ?
+<CalmFlow>  (
+    CLOSED {
+       (  $<CalmFlow_tes> (  <unique_id> @linkml:String ;
+             schema1:name @linkml:String ;
+             schema1:description @linkml:String ;
+             <requirement_url> @linkml:String ? ;
+             <transitions> @<CalmTransition> + ;
+             <controls> @<CalmControls> ? ;
+             <metadata> @<CalmMetadata> ?
+          ) ;
+          rdf:type [ <CalmFlow> ] ?
+       )
+    } OR @<CalmFlowDocument>
+)
+
+<CalmFlowDocument> CLOSED {
+    (  $<CalmFlowDocument_tes> (  &<CalmFlow_tes> ;
+          rdf:type [ <CalmFlow> ] ? ;
+          <flow_document_schema> @linkml:String ? ;
+          <flow_document_id> @linkml:String ? ;
+          <architecture_url> @linkml:String ?
        ) ;
-       rdf:type [ <CalmFlow> ] ?
+       rdf:type [ <CalmFlowDocument> ] ?
     )
 }
 
@@ -249,7 +263,12 @@ linkml:Sparqlpath xsd:string
     (  $<CalmNodeMoment_tes> (  &<CalmNode_tes> ;
           rdf:type [ <CalmNode> ] ? ;
           <valid_from> @linkml:Date ? ;
-          <adrs> @linkml:String *
+          <adrs> @linkml:String * ;
+          <predecessor> @linkml:String ? ;
+          <decision_status> [ <https://w3id.org/lmodel/calm/CalmDecisionStatus#proposed>
+             <https://w3id.org/lmodel/calm/CalmDecisionStatus#chosen> <https://w3id.org/lmodel/calm/CalmDecisionStatus#rejected> ]
+          ? ;
+          <decision_reason> @linkml:String ?
        ) ;
        rdf:type [ <CalmNodeMoment> ] ?
     )
@@ -273,12 +292,6 @@ linkml:Sparqlpath xsd:string
     (  $<CalmRelationship_tes> (  <unique_id> @linkml:String ;
           schema1:description @linkml:String ? ;
           <relationship_type> @<CalmRelationshipType> ;
-          <protocol> [ <https://w3id.org/lmodel/calm/CalmProtocol#HTTP> <https://w3id.org/lmodel/calm/CalmProtocol#HTTPS>
-             <https://w3id.org/lmodel/calm/CalmProtocol#FTP> <https://w3id.org/lmodel/calm/CalmProtocol#SFTP>
-             <https://w3id.org/lmodel/calm/CalmProtocol#JDBC> <https://w3id.org/lmodel/calm/CalmProtocol#WebSocket>
-             <https://w3id.org/lmodel/calm/CalmProtocol#SocketIO> <https://w3id.org/lmodel/calm/CalmProtocol#LDAP>
-             <https://w3id.org/lmodel/calm/CalmProtocol#AMQP> <https://w3id.org/lmodel/calm/CalmProtocol#TLS>
-             <https://w3id.org/lmodel/calm/CalmProtocol#mTLS> <https://w3id.org/lmodel/calm/CalmProtocol#TCP> ] ? ;
           <metadata> @<CalmMetadata> ? ;
           <controls> @<CalmControls> ?
        ) ;

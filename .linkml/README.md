@@ -2,7 +2,7 @@
 
 # calm
 
-FINOS CALM 1.3 (LinkML)
+FINOS CALM 1.4 (LinkML)
 
 > **Only want to ask?** Install `ktl-docent` into any agent you use, by a route from [the install page](https://w3id.org/ktl/docs/install/), and ask it about this project. It answers from the bundle and says how far each answer has been checked.
 >
@@ -14,9 +14,9 @@ FINOS CALM 1.3 (LinkML)
 
 ## What it models
 
-The schema models [CALM](https://calm.finos.org/), the Common Architecture Language Model of FINOS's Architecture as Code project, at release 1.3 of [calm-schema](https://github.com/finos/calm-schema): architectures, their nodes, relationships, flows and controls, timelines, decorators, evidence, control requirements and units. Each module renders one of CALM's eleven JSON Schema files, and [meta/](meta) holds those files generated from the model, which [tests/test_parity.py](tests/test_parity.py) holds to CALM's own.
+The schema models [CALM](https://calm.finos.org/), the Common Architecture Language Model of FINOS's Architecture as Code project, at release 1.4 of [calm-schema](https://github.com/finos/calm-schema): architectures, their nodes, relationships, flows and controls, timelines, decorators, evidence, control requirements and units. Each module renders one of CALM's eleven JSON Schema files, and [meta/](meta) holds those files generated from the model, which [tests/test_parity.py](tests/test_parity.py) holds to CALM's own.
 
-This repository is a fork of [finos/architecture-as-code](https://github.com/finos/architecture-as-code). FINOS's tree sits unchanged at the repository's root, and this project sits beside it, in this folder, `.lokf/` and `website/`. [upstream/](upstream) holds calm-schema's v1.3 files, and a weekly workflow opens an issue when calm-schema tags a release or FINOS's main moves.
+This repository is a fork of [finos/architecture-as-code](https://github.com/finos/architecture-as-code). FINOS's tree sits unchanged at the repository's root, and this project sits beside it, in this folder, `.lokf/` and `website/`. [upstream/](upstream) holds calm-schema's v1.4 files, and a weekly workflow opens an issue when calm-schema tags a release or FINOS's main moves.
 
 ## Mappings
 
@@ -32,7 +32,7 @@ This repository is a fork of [finos/architecture-as-code](https://github.com/fin
 * [src/calm/schema/](src/calm/schema): the LinkML schema (edit it), also at `linkml_schema/` in the repository's root
 * [src/calm/datamodel/](src/calm/datamodel): the generated Python datamodel
 * [tests/](tests/): Python tests, with example data in [data/problem/](tests/data/problem) and the neighbours' adapt copies in [neighbours/](tests/neighbours)
-* [upstream/](upstream): calm-schema's v1.3 files, unchanged
+* [upstream/](upstream): calm-schema's v1.4 files, unchanged
 
 The knowledge bundle is in `.lokf/` and the website in `website/`, at the repository's root.
 
@@ -47,7 +47,7 @@ Run `just` from this folder to list the project's [just](https://github.com/case
 In Obsidian, add these to the *Known LOKF types* setting of the KTL Registrar and KTL Curator plugins:
 
 ```text
-CalmControlRequirement, CalmFlow, CalmNode, CalmNodeMoment, CalmRelationship
+CalmControlRequirement, CalmFlow, CalmFlowDocument, CalmNode, CalmNodeMoment, CalmRelationship
 ```
 
 The copy roots `CalmNode`, `CalmRelationship`, `CalmFlow` and `CalmControlRequirement` on LOKF's `Concept`, and folds `name` and `description` into LOKF's `title` and `description`. A concept keeps CALM's `unique_id`. Five slots keep a key LOKF defines out of the copy: `source_end`, `destination_end`, `target_architectures`, `unit_of_time` and `decorator_type`. CALM's files take the key from each slot's `aliases`. Every class and enum carries the `Calm` prefix, so none is a neighbour's. CALM's keys are ordinary words, so the copy shares some with other lmodel copies, which `tests/test_schema_rules.py` lists.

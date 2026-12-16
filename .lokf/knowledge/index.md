@@ -4,7 +4,7 @@ okf_version: "0.2"
 base_iri: https://w3id.org/lmodel/calm/knowledge/
 context: https://w3id.org/lokf/context.jsonld
 title: calm Knowledge Bundle
-description: FINOS CALM 1.3 (LinkML)
+description: FINOS CALM 1.4 (LinkML)
 license: https://creativecommons.org/licenses/by/4.0/
 publisher:
   type: Person
@@ -22,14 +22,14 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for calm. Every Markdown
 
 # References
 
-* [CALM Meta Schema (finos/calm-schema)](references/calm-schema.md) - FINOS's calm-schema repository, which publishes CALM's eleven JSON Schema files by release; release 1.3 is the edition this schema renders, served at CALM's release addresses.
+* [CALM Meta Schema (finos/calm-schema)](references/calm-schema.md) - FINOS's calm-schema repository, which publishes CALM's eleven JSON Schema files by release; release 1.4 is the edition this schema renders, served at CALM's release addresses.
 * [FINOS Architecture as Code (finos/architecture-as-code)](references/finos-architecture-as-code.md) - FINOS's monorepo of CALM's tools (the CLI, CALM Hub, the widgets, the docs site), of which this repository is a fork, kept unchanged at the repository's root.
 
 # Datasets
 
-* [The CALM LinkML schema](datasets/calm-linkml-schema.md) - The LinkML model of CALM 1.3 in `.linkml/src/calm/schema/`: one module per file of CALM's, `Calm` classes that keep CALM's keys as aliases, and the umbrella `calm.yaml` with `CalmArchitecture` as its root.
+* [The CALM LinkML schema](datasets/calm-linkml-schema.md) - The LinkML model of CALM 1.4 in `.linkml/src/calm/schema/`: one module per file of CALM's, `Calm` classes that keep CALM's keys as aliases, and the umbrella `calm.yaml` with `CalmArchitecture` as its root.
 * [CALM's JSON Schema files, generated](datasets/calm-meta-files.md) - The eleven files in `.linkml/meta/`, at CALM's own addresses, and the JSON-LD context beside them with CALM's keys, which `scripts/calm_meta.py` writes from the LinkML schema; the parity tests hold the files to CALM's own.
-* [Pinned copy of calm-schema v1.3](datasets/upstream-copy.md) - calm-schema's files at the tag v1.3, unchanged under `.linkml/upstream/calm-schema/v1.3/`, each pinned by its git object hash in `scripts/upstream_pins.tsv`.
+* [Pinned copy of calm-schema v1.4](datasets/upstream-copy.md) - calm-schema's files at the tag v1.4, unchanged under `.linkml/upstream/calm-schema/v1.4/`, each pinned by its git object hash in `scripts/upstream_pins.tsv`.
 * [FINOS's tree](datasets/finos-tree.md) - Every file of FINOS's architecture-as-code at the merged commit, kept unchanged beside `.linkml/`, which `tests/upstream_tree.tsv` lists by hash and the parity tests read for CALM documents.
 * [The schema's adapt copy](datasets/adapt-copy.md) - `.lokf/schema/calm.yaml`, the copy `lokf adapt` writes from the schema so that this bundle and a host's can type concepts with `CalmNode`, `CalmRelationship`, `CalmFlow` and `CalmControlRequirement`.
 * [Parity allowances](datasets/parity-allowances.md) - `.linkml/parity/`: the probes whose verdicts the parity tests check, and the definitions allowed to differ in shape from CALM's files, each with its kind and reason.
@@ -56,9 +56,9 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for calm. Every Markdown
 
 # Glossary
 
-* [CALM](glossary/calm.md) - The Common Architecture Language Model: FINOS's JSON Schema vocabulary for describing a software architecture as data, which this schema models at release 1.3.
+* [CALM](glossary/calm.md) - The Common Architecture Language Model: FINOS's JSON Schema vocabulary for describing a software architecture as data, which this schema models at release 1.4.
 * [Pattern (CALM)](glossary/pattern.md) - A CALM pattern: a JSON Schema whose `$schema` is CALM's and which constrains the architectures that follow it. It validates here as an architecture.
-* [Decorator (CALM)](glossary/decorator.md) - A CALM decorator: supplementary information about elements of one or more architectures, kept apart from them, which `CalmDecorator` models.
+* [Decorator (CALM)](glossary/decorator.md) - A CALM decorator: supplementary information about one or more architectures or flow documents, or about elements of them, kept apart from the documents, which `CalmDecorator` models.
 * [Alias (of a slot)](glossary/alias.md) - In this schema, the CALM key a slot carries when its name differs, such as `unique-id` for `unique_id`; scripts/calm_meta.py writes CALM's files with the aliases as keys.
 
 # Playbooks

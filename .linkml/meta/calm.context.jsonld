@@ -13,6 +13,9 @@
     "applies-to": {
       "@id": "calm:applies_to"
     },
+    "architecture-url": {
+      "@id": "calm:architecture_url"
+    },
     "composed-of": {
       "@id": "calm:composed_of"
     },
@@ -45,6 +48,12 @@
     "data": {
       "@id": "calm:data",
       "@type": "@json"
+    },
+    "decision-reason": {
+      "@id": "calm:decision_reason"
+    },
+    "decision-status": {
+      "@id": "calm:decision_status"
     },
     "definition-url": {
       "@id": "calm:definition_url"
@@ -107,8 +116,8 @@
     "per": {
       "@id": "calm:per"
     },
-    "protocol": {
-      "@id": "calm:protocol"
+    "predecessor": {
+      "@id": "calm:predecessor"
     },
     "rate": {
       "@id": "calm:rate",

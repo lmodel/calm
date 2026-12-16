@@ -6,20 +6,20 @@ description: >-
   Decorators attach supplementary information to multiple nodes and relationships
   simultaneously, enabling cross-cutting concerns like guides, threat models,
   business context, and deployment information
-version: '1.3'
-source: https://github.com/finos/calm-schema/blob/47e2a41a0e1e5e9fe639b30ce2adae8c4abc5b6d/schema/decorators.json
+version: '1.4'
+source: https://github.com/finos/calm-schema/blob/100187620ff1c874d865f75b5a0422b70ddf69a4/schema/decorators.json
 license: Apache-2.0
 see_also:
   - https://lmodel.github.io/calm
-  - https://calm.finos.org/release/1.3/meta/decorators.json
+  - https://calm.finos.org/release/1.4/meta/decorators.json
 comments:
   - >-
-    Renders decorators.json of CALM 1.3, in CALM's own words wherever CALM gives a
+    Renders decorators.json of CALM 1.4, in CALM's own words wherever CALM gives a
     title or a description.
 
 prefixes:
   calm: https://w3id.org/lmodel/calm/
-  calm_meta: https://calm.finos.org/release/1.3/meta/
+  calm_meta: https://calm.finos.org/release/1.4/meta/
   linkml: https://w3id.org/linkml/
 default_prefix: calm
 default_range: string
@@ -31,8 +31,8 @@ classes:
 
   CalmDecorator:
     description: >-
-      Supplementary information about elements of one or more architectures, kept
-      apart from the architectures themselves.
+      Supplementary information about one or more architectures or flow documents,
+      or about elements of them, kept apart from the documents themselves.
     exact_mappings:
       - calm_meta:decorators.json#/defs/decorator
     attributes:
@@ -53,8 +53,8 @@ classes:
         alias: target-type
         description: >-
           Optional array of the types of CALM document that this decorator can
-          target. The only type is architecture, because applies-to holds the
-          unique-ids of architecture elements.
+          target: architecture, or flow for a flow document that names its
+          architecture in architecture-url.
         range: CalmDecoratorTargetType
         multivalued: true
         minimum_cardinality: 1
@@ -62,16 +62,21 @@ classes:
       target_architectures:
         aliases:
           - target
-        description: Array of file paths or URLs referencing the CALM architectures this decorator targets
+        description: >-
+          Array of file paths or URLs referencing the CALM architectures or flow
+          documents this decorator targets
         multivalued: true
         minimum_cardinality: 1
         required: true
       applies_to:
         alias: applies-to
-        description: Array of unique-ids referencing nodes, relationships, flows, or other architecture elements
+        description: >-
+          Optional array of unique-ids referencing nodes, relationships, flows, or
+          other architecture elements. A missing or empty applies-to means the
+          decorator applies to the whole target. For a flow document target, it
+          holds the flow unique-id and the ids of the architecture elements that
+          the flow names
         multivalued: true
-        minimum_cardinality: 1
-        required: true
       data:
         description: Free-form JSON object containing the decorator's data
         range: CalmDecoratorData
@@ -94,3 +99,5 @@ enums:
     permissible_values:
       architecture:
         description: An architecture document.
+      flow:
+        description: A flow document, which names the architecture its flow crosses.

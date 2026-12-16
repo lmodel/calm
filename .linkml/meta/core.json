@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://calm.finos.org/release/1.3/meta/core.json",
+  "$id": "https://calm.finos.org/release/1.4/meta/core.json",
   "title": "Common Architecture Language Model (CALM) Vocab",
-  "description": "The nodes and relationships of a CALM architecture, the four kinds of relationship and the decisions between options, and the protocols and metadata they carry.",
+  "description": "The nodes and relationships of a CALM architecture, the four kinds of relationship and the decisions between options, and the metadata they carry.",
   "type": "object",
   "properties": {
     "nodes": {
@@ -194,10 +194,6 @@
             }
           ]
         },
-        "protocol": {
-          "description": "The protocol a connection uses.",
-          "$ref": "#/defs/protocol"
-        },
         "metadata": {
           "description": "Free-form metadata about this relationship.",
           "$ref": "#/defs/metadata"
@@ -340,24 +336,6 @@
     },
     "metadata": {
       "description": "Free-form metadata, as an object or a list of objects."
-    },
-    "protocol": {
-      "description": "The protocol a relationship uses.",
-      "type": "string",
-      "enum": [
-        "HTTP",
-        "HTTPS",
-        "FTP",
-        "SFTP",
-        "JDBC",
-        "WebSocket",
-        "SocketIO",
-        "LDAP",
-        "AMQP",
-        "TLS",
-        "mTLS",
-        "TCP"
-      ]
     },
     "node-type-definition": {
       "description": "CALM's built-in node types. A node may also name a type of its own, so the build publishes this list open to any other string.",
