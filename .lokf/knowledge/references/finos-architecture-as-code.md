@@ -18,8 +18,11 @@ sameAs:
 generated:
   by: process:ktl-librarian
   at: "2026-11-06T08:08:58Z"
-  revision: 0fc4649a3d68bc6418150b66f67430843c858fd1
+  revision: "0fc4649a3d68bc6418150b66f67430843c858fd1"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-21T12:38:25Z"
 ---
 
 # FINOS Architecture as Code (finos/architecture-as-code)
