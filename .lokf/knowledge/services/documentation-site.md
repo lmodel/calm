@@ -13,12 +13,12 @@ sources:
     title: the site's address, title and redirects
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:24:13Z"
+  at: "2026-12-21T12:38:25Z"
 status: draft
 ---
 
 # Documentation site
 
-The site takes its home page from `.linkml/README.md`, its docs from `.linkml/docs/` and its schema pages from gen-doc.[^site.toml] It redirects the old mkdocs site's addresses under `/elements/` to `/schema/`.[^site.toml]
+The site takes its home page from `.linkml/README.md`, its docs from `.linkml/docs/` and its schema pages from gen-doc.[^site.toml] It redirects `about` to `.linkml/docs/about.md` and `schema/*` to itself.[^site.toml]
 
 [^site.toml]: website/site.toml, the site's address, title and redirects
