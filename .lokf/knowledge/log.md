@@ -1,5 +1,15 @@
 # Change Log
 
+## 2026-12-21
+
+* **Changed**: `parity/structural.yaml` now lists five definitions that differ in shape, not six; `.linkml/docs/index.md` gives the current count.
+* **Changed**: eight slots list CALM's key under `aliases`, not six; the other three hold `$schema` and `$id`, as `.linkml/src/calm/schema/calm.yaml`'s comments now say.
+* **Changed**: eight slots list CALM's key under `aliases`, not six, as the schema's comments now say; alias now joins the LinkML schema dataset it is about.
+* **Changed**: Where the model differs from CALM's files no longer lists three faults of CALM's own files; `.linkml/docs/about.md` no longer names them, and now gives only the wider and narrower allowances the parity tests currently hold.
+* **Changed**: the script's docstring now names six repairs of linkml 1.12.1's generator and five things LinkML cannot state, not five and four.
+* **Changed**: AI covenant now references the CALM Meta Schema, the pinned upstream copy, parity allowances and FINOS's own repository, the concepts its 'FINOS's files stay FINOS's' and 'a difference from CALM is listed' rules name.
+* **Changed**: `website/site.toml` no longer redirects `/elements/` to `/schema/`; its active redirects now send `about` to `.linkml/docs/about.md` and `schema/*` to itself.
+
 ## 2026-12-15
 
 * **Changed**: CONTRIBUTING.md's checklist now asks for the pre-commit hooks before opening a pull request, not `just lint`; `just test` stays.

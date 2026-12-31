@@ -10,9 +10,13 @@ sources:
     resource: .linkml/AI_COVENANT.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T20:27:22Z"
-  revision: ebc3ad962ccfabb0ed9a8bb1753974ea69ba7894
+  at: "2026-12-21T12:38:25Z"
 status: draft
+references:
+  - https://w3id.org/lmodel/calm/knowledge/references/calm-schema
+  - https://w3id.org/lmodel/calm/knowledge/datasets/upstream-copy
+  - https://w3id.org/lmodel/calm/knowledge/datasets/parity-allowances
+  - https://w3id.org/lmodel/calm/knowledge/references/finos-architecture-as-code
 ---
 
 # AI covenant

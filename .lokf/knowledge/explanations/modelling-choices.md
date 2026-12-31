@@ -16,13 +16,13 @@ sources:
     title: Validating a CALM document
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T20:27:22Z"
+  at: "2026-12-21T12:38:25Z"
 status: draft
 ---
 
 # How the model keeps CALM's form
 
-A slot carries CALM's key as its alias. Six slots list the key under `aliases` instead: five hold CALM's `source`, `destination`, `target`, `unit` and `type`, of which LOKF defines all but `destination` with another meaning, and one holds `$schema`, which gen-python would make an attribute's name.[^about.md] No slot is an identifier. gen-python names an identifier's type after its alias, and `unique-id` is no Python name.[^about.md] `linkml-validate`, the example runner and the dataclasses read slot names, so they cannot read a CALM document.[^docs-index.md]
+A slot carries CALM's key as its alias. Eight slots list the key under `aliases` instead: five hold CALM's `source`, `destination`, `target`, `unit` and `type`, of which LOKF defines all but `destination` with another meaning, and three hold `$schema` and `$id`, which gen-python would make attributes' names.[^about.md] No slot is an identifier. gen-python names an identifier's type after its alias, and `unique-id` is no Python name.[^about.md] `linkml-validate`, the example runner and the dataclasses read slot names, so they cannot read a CALM document.[^docs-index.md]
 
 [^about.md]: .linkml/docs/about.md, How the model keeps CALM's form
 [^docs-index.md]: .linkml/docs/index.md, Validating a CALM document
